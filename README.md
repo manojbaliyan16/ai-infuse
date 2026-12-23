@@ -1,0 +1,43 @@
+# AI Infuse
+
+Small, working AI apps built in public, on the way from first LLM call to agentic AI.
+
+Each project is a small app you can run in a few minutes, with a short write-up of what I built and what I learned. New projects land here first, then get shared on LinkedIn.
+
+## Projects
+
+| # | Project | What it does | Stack | Status |
+|---|---------|--------------|-------|--------|
+| 01 | [First LLM call](projects/01-first-llm-call) | Chat with a model through the OpenAI-compatible API (Groq) | openai, python-dotenv | Done |
+| 02 | [Website summarizer](projects/02-website-summarizer) | Paste a URL, get a short summary | requests, BeautifulSoup, Gradio, LLM | In progress |
+| 03 | [Arena clone](projects/03-arena-clone) | Compare two models side by side and vote | Gradio, multiple LLMs | Planned |
+
+## Roadmap
+
+LLM API calls -> small apps with a UI -> local models (Ollama) -> RAG -> tool use -> agents -> multi-agent workflows.
+
+## Quickstart
+
+```bash
+git clone https://github.com/manojbaliyan16/ai-infuse.git
+cd ai-infuse
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # add your key
+python projects/01-first-llm-call/main.py
+```
+
+A free Groq key (console.groq.com) is enough for every project. OpenAI keys work too: change `base_url` and `model`.
+
+## Repo layout
+
+```
+projects/   one folder per app, each with its own README
+docs/       post templates and notes
+```
+
+## About
+
+Built by Manoj Kumar while learning AI engineering. Feedback and ideas are welcome: open an issue.
+
+Licensed under MIT.
