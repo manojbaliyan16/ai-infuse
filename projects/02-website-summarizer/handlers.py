@@ -16,7 +16,7 @@ from render import result_to_markdown
 from samples import demo_result, find_sample
 from view import error_hint, render_error_html, render_progress_html, render_result_html
 
-log = logging.getLogger("pagetowork")
+log = logging.getLogger("ai_cited_summarizer")
 
 
 def _download(path: str | None):
@@ -25,8 +25,8 @@ def _download(path: str | None):
 
 def write_markdown(result: Result) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", result.title.lower()).strip("-")[:40] or "result"
-    folder = Path(tempfile.mkdtemp(prefix="pagetowork-"))
-    path = folder / f"pagetowork-{slug}.md"
+    folder = Path(tempfile.mkdtemp(prefix="ai-cited-summarizer-"))
+    path = folder / f"ai-cited-summarizer-{slug}.md"
     path.write_text(result_to_markdown(result), encoding="utf-8")
     return str(path)
 

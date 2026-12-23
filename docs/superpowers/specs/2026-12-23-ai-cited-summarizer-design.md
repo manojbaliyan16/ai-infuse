@@ -1,6 +1,6 @@
-# PageToWork (working title): design and build plan
+# AI Cited Summarizer: design and build plan
 
-Status: DRAFT for review. Not committed. Engine plan: `docs/superpowers/plans/2026-12-23-pagetowork-engine.md` (test first, 12 tasks, every task replayed and verified). UI plan: `docs/superpowers/plans/2026-12-23-pagetowork-ui.md` (12 tasks, built). Still open: the real-quote check and one live run, then shipping.
+Status: DRAFT for review. Not committed. Engine plan: `docs/superpowers/plans/2026-12-23-ai-cited-summarizer-engine.md` (test first, 12 tasks, every task replayed and verified). UI plan: `docs/superpowers/plans/2026-12-23-ai-cited-summarizer-ui.md` (12 tasks, built). Still open: the real-quote check and one live run, then shipping.
 Project folder: `projects/02-website-summarizer/` (grows from the current summarizer).
 
 ## 1. Goal
@@ -145,7 +145,7 @@ Finish the current D3 and D4 first only if you still want them. Otherwise this p
 
 ## 10. Open questions for the owner
 
-1. Is "PageToWork" acceptable as a working name, or do you have another?
+1. Name: decided on 2026-12-23, "AI Cited Summarizer" (renamed from the working title PageToWork).
 2. Is the role list right, or should one be swapped (for example Lawyer, Journalist, Product Manager)?
 3. Keep the current D3 and D4 steps first, or switch straight to this plan?
 4. Will you get an OpenAI or Anthropic key to test those two live? If not, we ship them as "not live-tested", or drop them from the first version.

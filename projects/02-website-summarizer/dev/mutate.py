@@ -20,7 +20,7 @@ MUTATIONS = [
     ("theme: a raw colour outside the tokens", "theme.py", "#generate { min-height: 54px;", "#generate { color: #123456; min-height: 52px;", ["tests/test_theme.py"]),
     ("ui: key box is not a password field", "ui.py", 'type="password",', 'type="text",', ["tests/test_ui.py"]),
     ("theme: placeholder colour removed", "theme.py", "::placeholder { color: var(--ptw-muted); opacity: 1; }", "", ["tests/test_theme.py"]),
-    ("ui: the brand is not a heading", "ui.py", '<h1 class="ptw-brand">PageToWork</h1>', '<div class="ptw-brand">PageToWork</div>', ["tests/test_ui.py"]),
+    ("ui: the brand is not a heading", "ui.py", '<h1 class="ptw-brand">AI Cited Summarizer</h1>', '<div class="ptw-brand">AI Cited Summarizer</div>', ["tests/test_ui.py"]),
     ("ui: analytics on", "ui.py", "analytics_enabled=False", "analytics_enabled=True", ["tests/test_ui.py"]),
     ("view: result text not escaped", "view.py", "<li>{escape(item.text)} <sup>", "<li>{item.text} <sup>", ["tests/test_view.py"]),
     ("view: evidence quote not escaped", "view.py", "<q>{escape(quote)}</q>", "<q>{quote}</q>", ["tests/test_view.py"]),

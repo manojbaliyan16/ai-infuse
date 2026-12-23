@@ -1,4 +1,4 @@
-"""Start PageToWork: ../../.venv/bin/python app.py"""
+"""Start AI Cited Summarizer: ../../.venv/bin/python app.py"""
 from theme import CSS, HEAD, JS, build_theme
 from ui import build_app
 

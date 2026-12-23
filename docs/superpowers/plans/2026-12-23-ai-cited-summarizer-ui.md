@@ -1,4 +1,4 @@
-# PageToWork UI Implementation Plan
+# AI Cited Summarizer UI Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -8,7 +8,7 @@
 
 **Tech Stack:** Python 3.12, Gradio 6.34 (`theme`, `css`, `head` go to `launch()`), pytest, `gradio_client` for the end-to-end test.
 
-**Spec:** `docs/superpowers/specs/2026-12-23-pagetowork-design.md`. **Engine plan (done first):** `docs/superpowers/plans/2026-12-23-pagetowork-engine.md`.
+**Spec:** `docs/superpowers/specs/2026-12-23-ai-cited-summarizer-design.md`. **Engine plan (done first):** `docs/superpowers/plans/2026-12-23-ai-cited-summarizer-engine.md`.
 
 **How you work (learner mode):** you type each test from the code shown, watch it fail, then write the implementation before opening the collapsed reference. All commands run from `AI-Infuse/projects/02-website-summarizer`.
 
@@ -869,7 +869,7 @@ def test_write_markdown_saves_the_rendered_result():
 def test_write_markdown_uses_a_safe_file_name_whatever_the_title_says():
     path = Path(write_markdown(make_result(title="../../etc/passwd <script> & more")))
     assert path.parent.name != ".." and "/" not in path.name and ".." not in path.name
-    assert path.name.startswith("pagetowork-") and path.exists()
+    assert path.name.startswith("ai-cited-summarizer-") and path.exists()
 
 
 def test_a_missing_key_shows_an_error_and_never_calls_the_engine():
@@ -919,8 +919,8 @@ def _download(path: str | None):
 
 def write_markdown(result: Result) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", result.title.lower()).strip("-")[:40] or "result"
-    folder = Path(tempfile.mkdtemp(prefix="pagetowork-"))
-    path = folder / f"pagetowork-{slug}.md"
+    folder = Path(tempfile.mkdtemp(prefix="ai-cited-summarizer-"))
+    path = folder / f"ai-cited-summarizer-{slug}.md"
     path.write_text(result_to_markdown(result), encoding="utf-8")
     return str(path)
 
@@ -1041,7 +1041,7 @@ def test_an_unexpected_crash_shows_a_generic_message_and_never_the_key():
 
 
 def test_an_unexpected_crash_logs_only_the_exception_type(caplog):
-    with caplog.at_level("ERROR", logger="pagetowork"):
+    with caplog.at_level("ERROR", logger="ai_cited_summarizer"):
         ask(FakeRun(error=ValueError(f"boom {KEY}"), steps=()))
     assert "ValueError" in caplog.text
     assert KEY not in caplog.text and "boom" not in caplog.text
@@ -1092,7 +1092,7 @@ from providers import PROVIDERS
 from render import result_to_markdown
 from view import error_hint, render_error_html, render_progress_html, render_result_html
 
-log = logging.getLogger("pagetowork")
+log = logging.getLogger("ai_cited_summarizer")
 ````
 
 <details>
@@ -1532,7 +1532,7 @@ def test_the_footer_states_the_privacy_and_accuracy_limits():
 
 
 def test_the_brand_is_the_one_top_level_heading():
-    assert HEADER_HTML.count("<h1") == 1 and "PageToWork" in HEADER_HTML.split("</h1>")[0]
+    assert HEADER_HTML.count("<h1") == 1 and "AI Cited Summarizer" in HEADER_HTML.split("</h1>")[0]
 ````
 
 - [ ] **Step 2: Run it and watch it fail**
@@ -1558,7 +1558,7 @@ from view import provider_note_html, render_empty_html, render_role_hint_html
 
 HEADER_HTML = (
     '<header class="ptw-header">'
-    '<h1 class="ptw-brand">PageToWork</h1>'
+    '<h1 class="ptw-brand">AI Cited Summarizer</h1>'
     '<p class="ptw-tagline">Turn any web page into work you can use, with every fact checked against the page.</p>'
     "</header>"
 )
@@ -1577,7 +1577,7 @@ def build_app(run=engine_run, initial_html: str | None = None) -> gr.Blocks:
     def stream(*args):
         yield from generate(*args, run=run)
 
-    with gr.Blocks(title="PageToWork", analytics_enabled=False) as demo:
+    with gr.Blocks(title="AI Cited Summarizer", analytics_enabled=False) as demo:
         gr.HTML(HEADER_HTML, elem_id="ptw-header", padding=False)
 
         with gr.Column(elem_id="ptw-setup"):
@@ -1669,7 +1669,7 @@ cd ../.. && git add projects/02-website-summarizer/ui.py projects/02-website-sum
 
 **Interfaces:**
 - Consumes: `ui.build_app`, `theme.build_theme`, `theme.CSS`, `theme.HEAD`
-- Produces: `app.launch_kwargs() -> dict`, `app.main() -> None`. Running `app.py` starts PageToWork.
+- Produces: `app.launch_kwargs() -> dict`, `app.main() -> None`. Running `app.py` starts AI Cited Summarizer.
 
 This is the test that matters most. It starts the real app in this process, calls it the way a browser does (with Gradio's own client), and checks what comes back, including that the key appears nowhere: not in the page, the config, the download file, or the logs. Only the engine is faked, so no key and no network are needed.
 
@@ -1784,7 +1784,7 @@ The earlier `app.py` was the simple first version from the summarizer steps. It 
 <summary>Reference implementation</summary>
 
 ````python
-"""Start PageToWork: ../../.venv/bin/python app.py"""
+"""Start AI Cited Summarizer: ../../.venv/bin/python app.py"""
 from theme import CSS, HEAD, JS, build_theme
 from ui import build_app
 
@@ -2143,7 +2143,7 @@ MUTATIONS = [
     ("theme: a raw colour outside the tokens", "theme.py", "#generate { min-height: 52px;", "#generate { color: #123456; min-height: 52px;", ["tests/test_theme.py"]),
     ("ui: key box is not a password field", "ui.py", 'type="password",', 'type="text",', ["tests/test_ui.py"]),
     ("theme: placeholder colour removed", "theme.py", "::placeholder { color: var(--ptw-muted); opacity: 1; }", "", ["tests/test_theme.py"]),
-    ("ui: the brand is not a heading", "ui.py", '<h1 class="ptw-brand">PageToWork</h1>', '<div class="ptw-brand">PageToWork</div>', ["tests/test_ui.py"]),
+    ("ui: the brand is not a heading", "ui.py", '<h1 class="ptw-brand">AI Cited Summarizer</h1>', '<div class="ptw-brand">AI Cited Summarizer</div>', ["tests/test_ui.py"]),
     ("ui: analytics on", "ui.py", "analytics_enabled=False", "analytics_enabled=True", ["tests/test_ui.py"]),
     ("view: result text not escaped", "view.py", "<li>{escape(item.text)} <sup>", "<li>{item.text} <sup>", ["tests/test_view.py"]),
     ("view: evidence quote not escaped", "view.py", "<q>{escape(quote)}</q>", "<q>{quote}</q>", ["tests/test_view.py"]),

@@ -56,7 +56,7 @@ def test_write_markdown_saves_the_rendered_result():
 def test_write_markdown_uses_a_safe_file_name_whatever_the_title_says():
     path = Path(write_markdown(make_result(title="../../etc/passwd <script> & more")))
     assert path.parent.name != ".." and "/" not in path.name and ".." not in path.name
-    assert path.name.startswith("pagetowork-") and path.exists()
+    assert path.name.startswith("ai-cited-summarizer-") and path.exists()
 
 
 def test_a_missing_key_shows_an_error_and_never_calls_the_engine():
@@ -131,7 +131,7 @@ def test_an_unexpected_crash_shows_a_generic_message_and_never_the_key():
 
 
 def test_an_unexpected_crash_logs_only_the_exception_type(caplog):
-    with caplog.at_level("ERROR", logger="pagetowork"):
+    with caplog.at_level("ERROR", logger="ai_cited_summarizer"):
         ask(FakeRun(error=ValueError(f"boom {KEY}"), steps=()))
     assert "ValueError" in caplog.text
     assert KEY not in caplog.text and "boom" not in caplog.text

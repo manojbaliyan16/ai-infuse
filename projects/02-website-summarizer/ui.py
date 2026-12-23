@@ -11,7 +11,7 @@ from view import provider_note_html, render_empty_html, render_role_hint_html
 HEADER_HTML = (
     '<header class="ptw-banner">'
     "<div>"
-    '<h1 class="ptw-brand">PageToWork</h1>'
+    '<h1 class="ptw-brand">AI Cited Summarizer</h1>'
     '<p class="ptw-tagline">Turn any web page into work you can use, with every fact checked against the page.</p>'
     "</div>"
     '<span class="ptw-badge">Try the samples, no key needed</span>'
@@ -34,7 +34,7 @@ def build_app(run=engine_run, initial_html: str | None = None) -> gr.Blocks:
     def stream(*args):
         yield from generate(*args, run=run)
 
-    with gr.Blocks(title="PageToWork", analytics_enabled=False) as demo:
+    with gr.Blocks(title="AI Cited Summarizer", analytics_enabled=False) as demo:
         gr.HTML(HEADER_HTML, elem_id="ptw-header", padding=False)
 
         with gr.Row(elem_id="ptw-split", equal_height=True):
@@ -48,6 +48,7 @@ def build_app(run=engine_run, initial_html: str | None = None) -> gr.Blocks:
                 source = gr.Textbox(
                     label="Page link or article text",
                     lines=6,
+                    max_lines=6,
                     placeholder="Paste a link like example.com/article, or paste the article text here.",
                     elem_id="source",
                 )

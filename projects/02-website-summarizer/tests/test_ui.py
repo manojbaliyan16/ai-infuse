@@ -33,6 +33,11 @@ def test_there_is_one_box_for_a_link_or_article_text():
     assert "example.com" in box["placeholder"] and "https://" not in box["placeholder"]
 
 
+def test_the_text_box_stops_growing_so_a_long_article_does_not_push_the_buttons_away():
+    box = components_by_id(build_app())["source"]["props"]
+    assert box["lines"] == 6 and box["max_lines"] == 6
+
+
 def test_there_are_four_personality_buttons_and_professional_is_selected():
     tone = components_by_id(build_app())["tone"]["props"]
     assert [v for _, v in tone["choices"]] == ["friendly", "snarky", "eli5", "professional"]
@@ -70,4 +75,8 @@ def test_the_footer_states_the_privacy_and_accuracy_limits():
 
 
 def test_the_brand_is_the_one_top_level_heading():
-    assert HEADER_HTML.count("<h1") == 1 and "PageToWork" in HEADER_HTML.split("</h1>")[0]
+    assert HEADER_HTML.count("<h1") == 1 and "AI Cited Summarizer" in HEADER_HTML.split("</h1>")[0]
+
+
+def test_the_browser_tab_title_is_the_app_name():
+    assert build_app().title == "AI Cited Summarizer"

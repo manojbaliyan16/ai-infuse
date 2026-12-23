@@ -1,14 +1,14 @@
-# PageToWork Engine Implementation Plan
+# AI Cited Summarizer Engine Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the engine behind PageToWork: take a web page or pasted text and a role, ask a model, check every claim against the page, and return output that is either confirmed or visibly marked.
+**Goal:** Build the engine behind AI Cited Summarizer: take a web page or pasted text and a role, ask a model, check every claim against the page, and return output that is either confirmed or visibly marked.
 
 **Architecture:** Small modules with one job each (`verify`, `scraper`, `presets`, `providers`, `engine`, `render`). The engine takes the scraper and the model as arguments, so every behaviour is tested with fakes and no key. The UI is a separate plan and will call only `engine.run`.
 
 **Tech Stack:** Python 3.12, pytest, `openai` (also used for Groq), `anthropic`, `requests`, `beautifulsoup4`, `truststore`.
 
-**Spec:** `docs/superpowers/specs/2026-12-23-pagetowork-design.md`
+**Spec:** `docs/superpowers/specs/2026-12-23-ai-cited-summarizer-design.md`
 
 **Status (2026-12-23):** Tasks 1 to 10 are implemented in `projects/02-website-summarizer` and pass (`67 passed, 2 skipped`). The 2 skipped tests are Task 11. Remaining: Task 11 (you copy real quotes) and Task 12 (one live Groq check). Nothing is committed. Your previous `scraper.py` was replaced as Task 3 says; the old copy is in the session scratchpad backup.
 

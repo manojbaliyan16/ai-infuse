@@ -2,7 +2,7 @@
 
 Goal: paste a URL, get a short summary, in a Gradio page you can share on GitHub and LinkedIn.
 
-NOTE: the product direction has grown into PageToWork (role-based, verified outputs). Design: `docs/superpowers/specs/2026-12-23-pagetowork-design.md`. Test-first engine plan (12 tasks): `docs/superpowers/plans/2026-12-23-pagetowork-engine.md`. This file tracks the original summarizer, Parts A to F, until the new plan replaces Part D onward.
+NOTE: the product direction has grown into AI Cited Summarizer (role-based, verified outputs). Design: `docs/superpowers/specs/2026-12-23-ai-cited-summarizer-design.md`. Test-first engine plan (12 tasks): `docs/superpowers/plans/2026-12-23-ai-cited-summarizer-engine.md`. This file tracks the original summarizer, Parts A to F, until the new plan replaces Part D onward.
 
 How we work: you write each step, Claude gives one step at a time and reviews it. Tick a box only when its "Done when" is true.
 
@@ -61,5 +61,5 @@ Known limits to mention: JavaScript-rendered pages return little text, text is c
 ## Resume point
 
 Engine plan: Tasks 1 to 10 built and passing. Still open: Task 11 (you copy exact quotes from the saved pages, then the 90 percent check) and Task 12 (one live Groq check).
-UI plan (`docs/superpowers/plans/2026-12-23-pagetowork-ui.md`): all 12 tasks built, 135 tests pass, 18 deliberate breaks all caught, five screens photographed, click-through and accessibility measurements pass. Not yet done: a real model through the UI (run `../../.venv/bin/python app.py` once with your Groq key), then Plan 3 (README with limits, GIF from a real run, deploy, post).
+UI plan (`docs/superpowers/plans/2026-12-23-ai-cited-summarizer-ui.md`): all 12 tasks built, 135 tests pass, 18 deliberate breaks all caught, five screens photographed, click-through and accessibility measurements pass. Not yet done: a real model through the UI (run `../../.venv/bin/python app.py` once with your Groq key), then Plan 3 (README with limits, GIF from a real run, deploy, post).
 The earlier simple app is kept as `app_simple.py`.
