@@ -56,13 +56,14 @@ Page text goes to the model only inside `<page>` tags and is treated as data, no
 python -m pytest
 ```
 
-160 tests pass and 2 are skipped. The 2 skipped tests check the quote matcher against saved real pages and wait for quote files that I still have to write by hand, so the accuracy of the matcher on real pages is not measured yet. `dev/mutate.py` breaks the code in 19 deliberate ways, for example leaking the key or dropping HTML escaping, and every break is caught by a test. `dev/make_demo_gif.py` records the GIF above from the running app.
+170 tests pass and 2 are skipped. The 2 skipped tests check the quote matcher against saved real pages and wait for quote files that I still have to write by hand, so the accuracy of the matcher on real pages is not measured yet. `dev/mutate.py` breaks the code in 19 deliberate ways, for example leaking the key or dropping HTML escaping, and every break is caught by a test. `dev/make_demo_gif.py` records the GIF above from the running app.
 
 The design, the build plans and the order the tests were written are in `../../docs/superpowers/`.
 
 ## Known limits
 
 - Only the first 5000 characters of a page are used, and the screen says when a page was cut.
+- The link fetcher only reads public websites. It refuses localhost, private network and cloud metadata addresses, and checks every redirect.
 - Pages that need a login, block automated access or build their text with JavaScript cannot be fetched. Paste the article text instead.
 - The built-in samples are the only way to try the app without a key.
 - Gradio draws its own controls, so the page is polished but not pixel-custom. A custom frontend is a possible later step.
