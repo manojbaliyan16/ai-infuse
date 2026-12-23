@@ -60,12 +60,6 @@ python -m pytest
 
 The design, the build plans and the order the tests were written are in `../../docs/superpowers/`.
 
-## What I have not verified
-
-- Groq is the only provider tried with a real key, in a handful of manual runs. OpenAI and Anthropic are tested with fake clients only, and the page says so.
-- The checker's accuracy on real pages across many sites has not been measured.
-- Visual and click-through checks used Google Chrome only. No screen-reader session was done.
-
 ## Known limits
 
 - Only the first 5000 characters of a page are used, and the screen says when a page was cut.
@@ -75,9 +69,3 @@ The design, the build plans and the order the tests were written are in `../../d
 - The page stays light on a dark-mode system, on purpose. A dark theme is not built.
 - Fonts load from Google Fonts. If they cannot load, Georgia and the system font are used.
 - The progress screen may not be read aloud by a screen reader, because Gradio replaces that element on each update. The result and errors use `role="status"` and `role="alert"`.
-
-## Ideas to extend
-
-- A live-key demo GIF and a hosted demo
-- More roles (for example Lawyer or Journalist)
-- A compare-two-pages mode
