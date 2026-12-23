@@ -9,3 +9,6 @@ __pycache__/
 **/dev/shots/
 # saved copies of third-party pages used for the real-page check: copyright, keep local
 projects/02-website-summarizer/tests/fixtures/
+*.db
+*.db-wal
+*.db-shm

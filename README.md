@@ -10,7 +10,7 @@ Each project is a small app you can run in a few minutes, with a short write-up 
 |---|---------|--------------|-------|--------|
 | 01 | [First LLM call](projects/01-first-llm-call) | Chat with a model through the OpenAI-compatible API (Groq) | openai, python-dotenv | Done |
 | 02 | [AI Cited Summarizer](projects/02-website-summarizer) | Summaries and role-based work output where every claim is checked against a quote on the page | requests, BeautifulSoup, Gradio, Groq / OpenAI / Anthropic | Built, not deployed yet |
-| 03 | [Arena clone](projects/03-arena-clone) | Compare two models side by side and vote | Gradio, multiple LLMs | Planned |
+| 03 | [AI Arena Clone](projects/03-arena-clone) | Two real models answer one prompt, you vote without knowing who wrote what, then see the score | Gradio, Groq (gpt-oss-120b and Qwen 3.8 27B), SQLite | Built, not deployed yet |
 
 ## Roadmap
 
