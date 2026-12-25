@@ -74,7 +74,7 @@ cd projects/04-smart-shop-assistant
 python app.py
 ```
 
-Open the address it prints.
+Open the address it prints. Without a key, the app stops with a short message telling you where to put it.
 
 **Note:** `app.py` starts with `share=True`, which also prints a **public link**. Anyone with that link can use the app, and their questions count against your Groq limits. Remove `share=True` to keep it on your machine only.
 
@@ -86,7 +86,7 @@ Open the address it prints.
 | `tools.py` | the three tools | ③ to ⑤ |
 | `agent.py` | the agent with our own loop | ⑥ to ⑨ |
 | `agent_prebuilt.py` | the same agent using LangChain's `create_agent` | ⑩ ⑪ |
-| `app.py` | the chat screen | ⑫ to ⑭ |
+| `app.py` | the chat screen and the key check | ⑫ to ⑭, ㉑ |
 | `test_agent.py` | tests with a fake model | ⑮ to ⑱ |
 | `theme.py` | the look of the screen | ⑲ ⑳ |
 
@@ -116,7 +116,7 @@ Two tests. They never call Groq: a fake model returns replies written in advance
 
 While the app runs, the terminal prints numbered lines, `[1]` to `[9]`, at each handover between the agent, the model and the tools.
 
-[`flow.html`](flow.html) is an interactive, animated sequence diagram with eight scenarios, the full API requests and responses and the source code. GitHub shows HTML as source, so download the file and open it in a browser.
+[`how_the_agent_works.html`](how_the_agent_works.html) explains tools, the loop and memory with small clickable demos. [`flow.html`](flow.html) is an interactive, animated sequence diagram with eight scenarios, the full API requests and responses and the source code. GitHub shows HTML as source, so download the file and open it in a browser.
 
 ## What this project teaches
 

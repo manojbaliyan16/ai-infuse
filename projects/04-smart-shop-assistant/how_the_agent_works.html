@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Shop Assistant: how the agent works</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf7f0;--paper-2:#f7eee2;--card:#ffffff;
+  --ink:#1c1714;--ink-soft:#5a4f47;--ink-faint:#8a7d72;
+  --orange:#f04e28;--orange-deep:#d83c18;--orange-tint:#ffe9e1;
+  --teal:#10806f;--teal-tint:#d8f0eb;
+  --blue:#2b4a8b;--blue-tint:#dde6f7;
+  --gold:#b87a17;--gold-tint:#fbeecd;
+  --purple:#7a4ca0;--purple-tint:#ece0f6;
+  --pink:#c23a78;--pink-tint:#fbe0ec;
+  --line:#e9ddcf;--code-bg:#211c18;--code-ink:#f2e9df;
+  --shadow:0 2px 0 rgba(28,23,20,.05),0 18px 40px -22px rgba(28,23,20,.45);
+  --shadow-lift:0 4px 0 rgba(28,23,20,.06),0 30px 60px -28px rgba(28,23,20,.5);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 12% 6%,#fff4ea 0,transparent 38%),radial-gradient(circle at 88% 3%,#ffe6dd 0,transparent 30%),var(--paper);color:var(--ink);font-family:'Manrope',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 26px}
+
+/* progress + nav */
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--orange),var(--gold));z-index:200;transition:width .1s linear}
+#topnav{position:fixed;top:0;left:0;right:0;z-index:150;backdrop-filter:blur(10px);background:rgba(253,247,240,.82);border-bottom:1px solid var(--line);transform:translateY(-110%);transition:transform .35s}
+#topnav.show{transform:translateY(0)}
+#topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:54px;gap:14px}
+#topnav .brand{font-family:'Fraunces';font-weight:600;font-size:16px}#topnav .brand b{color:var(--orange)}
+#topnav nav{display:flex;gap:4px;flex-wrap:wrap;overflow:auto}
+#topnav nav a{font-size:12.5px;font-weight:600;color:var(--ink-soft);text-decoration:none;padding:5px 9px;border-radius:8px;white-space:nowrap}
+#topnav nav a:hover{background:var(--orange-tint);color:var(--orange-deep)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:92px 0 56px}
+.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1.1px,transparent 1.1px);background-size:22px 22px;opacity:.5;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+.hero .wrap{position:relative}
+.kicker{display:inline-flex;align-items:center;gap:9px;font-family:'JetBrains Mono';font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-deep);background:var(--orange-tint);border:1px solid #ffd2c5;padding:7px 14px;border-radius:100px}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px #ffd2c5}
+h1.title{font-family:'Fraunces';font-weight:900;font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:22px 0 0}
+h1.title em{font-style:italic;color:var(--orange)}
+.lede{font-size:20px;color:var(--ink-soft);max-width:680px;margin:20px 0 0;line-height:1.55}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:100px;padding:9px 16px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
+.signature{margin-top:32px;font-family:'JetBrains Mono';font-size:13px;color:var(--ink-faint);border-top:1px dashed var(--line);padding-top:18px}
+.signature b{color:var(--ink)}
+.promise{margin-top:26px;background:linear-gradient(135deg,#211c18,#2e2620);color:#f4ece2;border-radius:16px;padding:22px 26px;box-shadow:var(--shadow-lift);position:relative;overflow:hidden}
+.promise:before{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--orange),transparent 70%);opacity:.4}
+.promise b{font-family:'Fraunces';font-size:20px;color:#fff;display:block;margin-bottom:6px}
+.promise p{margin:0;color:#d8ccbf;font-size:15.5px}
+
+/* sections */
+section.block{padding:60px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:14px}
+.sec-num{flex:none;width:54px;height:54px;border-radius:14px;background:var(--ink);color:var(--paper);font-family:'Fraunces';font-weight:700;font-size:22px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.sec-head.accent .sec-num{background:var(--orange)}
+.sec-time{font-family:'JetBrains Mono';font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep)}
+h2{font-family:'Fraunces';font-weight:700;font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.015em;margin:4px 0 0}
+h2 em{font-style:italic;color:var(--orange)}
+h3{font-family:'Fraunces';font-weight:600;font-size:25px;letter-spacing:-.01em;margin:34px 0 10px}
+h3 em{font-style:italic;color:var(--orange)}
+h4{font-family:'Manrope';font-weight:800;font-size:16px;letter-spacing:.01em;margin:22px 0 6px;text-transform:uppercase;color:var(--ink-soft)}
+p{margin:0 0 16px}
+.big-p{font-size:19px;color:var(--ink-soft);max-width:730px}
+strong{color:var(--ink);font-weight:700}
+code{font-family:'JetBrains Mono';font-size:.88em;background:rgba(0,0,0,.06);padding:2px 6px;border-radius:5px}
+
+/* definition / wow callouts */
+.def{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:14px;padding:20px 24px;margin:22px 0;box-shadow:var(--shadow)}
+.def .lab{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-deep);font-weight:500;margin-bottom:6px}
+.def p:last-child{margin-bottom:0}
+.wow{background:linear-gradient(135deg,#fff3ec,#ffe9e1);border:1px solid #ffd2c5;border-radius:16px;padding:20px 24px;margin:24px 0;display:flex;gap:14px;align-items:flex-start;box-shadow:var(--shadow)}
+.wow .star{flex:none;font-size:26px;filter:drop-shadow(0 2px 4px rgba(216,60,24,.3))}
+.wow b{color:var(--orange-deep)}
+.wow p{margin:0;font-size:16px}
+
+/* analogy boxes */
+.analogy{border-radius:14px;padding:18px 22px;margin:20px 0;border:1px solid;display:flex;gap:14px;align-items:flex-start}
+.analogy .ico{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:20px}
+.analogy.teal{background:var(--teal-tint);border-color:#a9ddd2}.analogy.teal .ico{background:var(--teal);color:#fff}
+.analogy.blue{background:var(--blue-tint);border-color:#b8c8ee}.analogy.blue .ico{background:var(--blue);color:#fff}
+.analogy.gold{background:var(--gold-tint);border-color:#ecd49b}.analogy.gold .ico{background:var(--gold);color:#fff}
+.analogy.purple{background:var(--purple-tint);border-color:#d4bce8}.analogy.purple .ico{background:var(--purple);color:#fff}
+.analogy.pink{background:var(--pink-tint);border-color:#f2bcd4}.analogy.pink .ico{background:var(--pink);color:#fff}
+.analogy b{display:block;font-size:15px;margin-bottom:2px}
+.analogy p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.analogy em{color:var(--ink);font-style:italic}
+
+/* industry spotlight */
+.industry{position:relative;background:linear-gradient(135deg,#211c18,#2e2620);color:#f4ece2;border-radius:18px;padding:26px 28px;margin:26px 0;overflow:hidden;box-shadow:var(--shadow-lift)}
+.industry:before{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--orange),transparent 70%);opacity:.4}
+.industry .tag{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#ffb39e;font-weight:500;margin-bottom:10px}
+.industry h4{color:#fff;text-transform:none;font-family:'Fraunces';font-weight:600;font-size:20px;margin:0 0 8px;letter-spacing:0}
+.industry p{color:#d8ccbf;margin:0;font-size:15.5px;position:relative}
+.industry .cos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative}
+.industry .cos span{font-size:12px;font-weight:600;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:5px 11px;border-radius:7px}
+
+/* code */
+.code{background:var(--code-bg);border-radius:14px;margin:18px 0;overflow:hidden;box-shadow:var(--shadow-lift);border:1px solid #34291f}
+.code .bar{display:flex;align-items:center;gap:8px;padding:11px 16px;background:#1a1511;border-bottom:1px solid #34291f}
+.code .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.code .bar .r{background:#ff5f56}.code .bar .y{background:#ffbd2e}.code .bar .g{background:#27c93f}
+.code .bar span{margin-left:8px;font-family:'JetBrains Mono';font-size:12px;color:#9a8a78}
+.code pre{margin:0;padding:18px 20px;overflow-x:auto;font-family:'JetBrains Mono';font-size:13.5px;line-height:1.7;color:var(--code-ink)}
+.cm{color:#7f9c6a;font-style:italic}.kw{color:#ff9d7a}.st{color:#f2c97d}.fn{color:#7fc7e8}.nm{color:#c8a8e8}.op{color:#9a8a78}
+
+/* flow steps */
+.flow{display:grid;gap:14px;margin:24px 0}
+.flow .step{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.flow .n{flex:none;width:34px;height:34px;border-radius:9px;background:var(--orange-tint);color:var(--orange-deep);font-weight:800;display:grid;place-items:center;font-size:15px}
+.flow .step b{display:block;margin-bottom:2px}.flow .step p{margin:0;font-size:15px;color:var(--ink-soft)}
+
+/* timeline (history) */
+.timeline{position:relative;margin:28px 0;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(180deg,var(--blue),var(--teal),var(--gold),var(--orange))}
+.tl-item{position:relative;margin-bottom:18px}
+.tl-item .dot{position:absolute;left:-30px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--card);border:3px solid var(--orange);box-shadow:var(--shadow)}
+.tl-item .yr{font-family:'JetBrains Mono';font-weight:700;font-size:13px;color:var(--orange-deep)}
+.tl-item b{font-size:15.5px}
+.tl-item p{margin:1px 0 0;font-size:14.5px;color:var(--ink-soft)}
+
+/* use case grid */
+.usecases{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.uc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;cursor:default}
+.uc:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.uc .e{font-size:26px}
+.uc b{display:block;margin:8px 0 3px;font-size:15px}
+.uc p{margin:0;font-size:13px;color:var(--ink-soft)}
+.uc .tag{display:inline-block;margin-top:8px;font-size:10.5px;font-family:'JetBrains Mono';color:var(--orange-deep);background:var(--orange-tint);padding:2px 7px;border-radius:6px}
+
+/* simulator shell */
+.sim{background:var(--card);border:2px solid var(--ink);border-radius:18px;margin:28px 0;overflow:hidden;box-shadow:var(--shadow-lift)}
+.sim .sim-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--ink);color:var(--paper);flex-wrap:wrap}
+.sim .sim-head .t{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.sim .sim-head .t .live{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.12em;background:var(--orange);color:#fff;padding:3px 8px;border-radius:6px;text-transform:uppercase}
+.sim .sim-head .hint{font-size:12.5px;color:#bcae9f}
+.sim .sim-body{padding:22px}
+.btn{font-family:'Manrope';font-weight:700;font-size:14px;border:none;border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--orange);color:#fff;box-shadow:0 2px 0 var(--orange-deep);transition:transform .06s}
+.btn:hover{filter:brightness(1.04)}.btn:active{transform:translateY(2px);box-shadow:0 0 0 var(--orange-deep)}
+.btn.ghost{background:var(--paper-2);color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.btn.small{padding:8px 13px;font-size:13px}
+input.text,textarea.text{width:100%;font-family:'Manrope';font-size:15px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper);color:var(--ink);resize:vertical}
+input.text:focus,textarea.text:focus{outline:none;border-color:var(--orange)}
+label.lbl{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:var(--ink-soft)}
+
+/* token chips */
+.tok{display:inline-block;padding:3px 7px;margin:2px;border-radius:6px;font-family:'JetBrains Mono';font-size:13px;line-height:1.4}
+.tokstats{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+.tokstats .s{background:var(--paper-2);border-radius:12px;padding:12px 18px;border:1px solid var(--line)}
+.tokstats .s b{font-family:'Fraunces';font-size:28px;display:block;color:var(--orange-deep);line-height:1}
+.tokstats .s span{font-size:12px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+
+/* prob bars */
+.bar-row{display:flex;align-items:center;gap:12px;margin:8px 0}
+.bar-row .word{width:120px;font-family:'JetBrains Mono';font-size:13px;text-align:right;flex:none}
+.bar-row .track{flex:1;background:var(--paper-2);border-radius:8px;height:26px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.bar-row .fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:8px;transition:width .4s cubic-bezier(.2,.8,.2,1);min-width:2px}
+.bar-row .pct{width:54px;font-family:'JetBrains Mono';font-size:13px;font-weight:700;flex:none}
+.slider{width:100%;-webkit-appearance:none;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--orange),var(--pink));outline:none}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+.slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--ink);cursor:pointer}
+
+/* self-supervision visual */
+.mask-demo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0;box-shadow:var(--shadow);text-align:center}
+.mask-sent{font-family:'Fraunces';font-size:clamp(20px,3.4vw,28px);line-height:1.5;margin-bottom:18px}
+.mask-blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--orange);color:var(--orange-deep);font-weight:700;transition:.3s}
+.mask-guesses{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mask-guess{padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);font-weight:600;cursor:pointer;font-size:14px;transition:.15s}
+.mask-guess:hover{border-color:var(--orange)}
+.mask-guess.right{background:var(--teal-tint);border-color:var(--teal);color:var(--teal)}
+.mask-guess.wrong{background:var(--pink-tint);border-color:var(--pink);color:var(--pink)}
+
+/* multimodal senses */
+.senses{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0}
+.sense-in{display:grid;gap:10px}
+.sense{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600;font-size:14px;box-shadow:var(--shadow)}
+.sense .e{font-size:18px}
+.brain-core{background:linear-gradient(135deg,var(--orange),var(--gold));color:#fff;border-radius:18px;padding:22px 26px;text-align:center;box-shadow:var(--shadow-lift)}
+.brain-core .e{font-size:34px}.brain-core b{display:block;font-family:'Fraunces';font-size:18px;margin-top:4px}
+.arrowcol{font-size:22px;color:var(--orange);display:grid;gap:30px}
+
+/* architecture diagram */
+.arch{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;justify-content:center;margin:24px 0}
+.arch-box{flex:1;min-width:130px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 14px;text-align:center;box-shadow:var(--shadow);position:relative}
+.arch-box .e{font-size:26px}
+.arch-box b{display:block;margin-top:6px;font-size:14px}
+.arch-box small{color:var(--ink-faint);font-size:12px;font-family:'JetBrains Mono'}
+.arch-arrow{display:grid;place-items:center;font-size:22px;color:var(--orange);padding:0 6px;font-weight:700}
+.arch-box.c1{border-color:#b8c8ee}.arch-box.c2{border-color:#ecd49b}.arch-box.c3{border-color:#d4bce8}.arch-box.c4{border-color:#ffd2c5}.arch-box.c5{border-color:#a9ddd2}
+
+/* react / rag msgs */
+.react-stage{display:grid;gap:10px}
+.react-msg{border-radius:12px;padding:12px 16px;border:1px solid;opacity:0;transform:translateY(8px);transition:all .4s}
+.react-msg.in{opacity:1;transform:none}
+.react-msg .role{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:3px}
+.react-msg.thought{background:var(--blue-tint);border-color:#b8c8ee}.react-msg.thought .role{color:var(--blue)}
+.react-msg.action{background:var(--gold-tint);border-color:#ecd49b}.react-msg.action .role{color:#a8761a}
+.react-msg.obs{background:var(--teal-tint);border-color:#a9ddd2}.react-msg.obs .role{color:var(--teal)}
+.react-msg.answer{background:var(--orange-tint);border-color:#ffd2c5}.react-msg.answer .role{color:var(--orange-deep)}
+.react-msg code{font-size:13px}
+
+/* multi-agent */
+.agents-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.agent-card{border-radius:14px;padding:16px;border:2px solid var(--line);background:var(--card);transition:all .35s;position:relative}
+.agent-card.active{border-color:var(--orange);box-shadow:0 0 0 4px var(--orange-tint);transform:translateY(-3px)}
+.agent-card.done{border-color:var(--teal)}
+.agent-card .av{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:22px;margin-bottom:10px}
+.agent-card .nm{font-weight:800;font-size:15px}.agent-card .ro{font-size:12.5px;color:var(--ink-faint);margin-bottom:8px}
+.agent-card .out{font-size:13px;color:var(--ink-soft);min-height:18px;font-style:italic}
+.agent-card .badge{position:absolute;top:10px;right:10px;font-size:16px;opacity:0;transition:.3s}.agent-card.done .badge{opacity:1}
+
+/* gradio mock */
+.gradio{border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow-lift);background:var(--card)}
+.gradio .gbar{background:linear-gradient(90deg,#ff7c00,#ff5b35);padding:14px 20px;color:#fff;display:flex;align-items:center;gap:10px}
+.gradio .gbar b{font-size:17px;font-weight:800}
+.gradio .gbar .pill{margin-left:auto;font-size:11px;font-family:'JetBrains Mono';background:rgba(255,255,255,.2);padding:4px 9px;border-radius:6px}
+.gradio .gbody{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.gradio .gcol{padding:22px}
+.gradio .gcol.in{border-right:1px solid var(--line);background:var(--paper)}
+.gradio .out-box{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:200px;font-size:14px;line-height:1.6}
+.gradio .out-box .placeholder{color:var(--ink-faint);font-style:italic}
+.gradio .out-box h5{font-family:'Fraunces';font-size:17px;margin:0 0 8px}
+.gradio .out-box ul{margin:6px 0;padding-left:20px}.gradio .out-box li{margin:3px 0}
+
+/* notes */
+.note{background:var(--purple-tint);border:1px solid #d4bce8;border-radius:14px;padding:16px 20px;margin:22px 0;display:flex;gap:12px}
+.note .ico{flex:none;font-size:20px}.note b{color:var(--purple)}.note p{margin:0;font-size:15px;color:#5a4566}
+
+/* takeaways */
+.takeaways{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:20px 0}
+.takeaways .tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.takeaways .tk .e{font-size:22px}.takeaways .tk b{display:block;margin:8px 0 4px;font-size:15px}.takeaways .tk p{margin:0;font-size:14px;color:var(--ink-soft)}
+
+/* agenda */
+.agenda{display:grid;gap:0;margin:8px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.agenda .row{display:grid;grid-template-columns:96px 1fr;border-bottom:1px solid var(--line)}
+.agenda .row:last-child{border-bottom:none}
+.agenda .row .tm{background:var(--paper-2);padding:16px;font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:var(--orange-deep);border-right:1px solid var(--line);display:flex;align-items:center}
+.agenda .row .ct{padding:14px 18px}.agenda .row .ct b{font-size:15.5px}.agenda .row .ct p{margin:2px 0 0;font-size:13.5px;color:var(--ink-faint)}
+.agenda .row.peak .ct b:after{content:" ★ ship it";color:var(--orange-deep);font-family:'JetBrains Mono';font-size:11px;letter-spacing:.05em}
+
+/* linkedin card */
+.li-card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-lift);overflow:hidden;margin:22px 0;max-width:560px}
+.li-top{display:flex;gap:12px;align-items:center;padding:16px 18px 8px}
+.li-av{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));display:grid;place-items:center;color:#fff;font-weight:800;font-family:'Fraunces';font-size:20px}
+.li-top .nm{font-weight:700;font-size:15px;line-height:1.2}.li-top .mt{font-size:12px;color:var(--ink-faint)}
+.li-body{padding:4px 18px 14px;font-size:14.5px;white-space:pre-line}
+.li-foot{border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:20px;color:var(--ink-faint);font-size:13px;font-weight:600}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+footer{background:var(--ink);color:#d8ccbf;padding:50px 0 40px;margin-top:30px}
+footer h3{color:#fff;font-family:'Fraunces';margin-top:0}
+footer .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px}
+footer .sig{margin-top:34px;padding-top:22px;border-top:1px solid #3a2f26;font-family:'JetBrains Mono';font-size:12.5px;color:#9a8a78;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* why-tokens example */
+.tok-why{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0}
+.tok-why .c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.tok-why .c .h{font-weight:800;font-size:13px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.tok-why .c.bad .h{color:var(--pink)}.tok-why .c.bad{border-color:#f2bcd4}
+.tok-why .c.good .h{color:var(--teal)}.tok-why .c.good{border-color:#a9ddd2}
+.tok-why .c p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+.split-chip{display:inline-flex;gap:3px;flex-wrap:wrap;font-family:'JetBrains Mono';font-size:13px;margin:2px 0}
+.split-chip span{background:var(--orange-tint);color:var(--orange-deep);padding:2px 7px;border-radius:6px}
+
+/* setup steps + key sim */
+.keysim{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow-lift);margin:18px 0}
+.keysim .kbar{background:#10a37f;color:#fff;padding:10px 16px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.keysim .kbar .url{margin-left:auto;font-family:'JetBrains Mono';font-size:11px;background:rgba(255,255,255,.2);padding:3px 9px;border-radius:6px}
+.keysim .kbody{padding:20px}
+.keysim .krow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.keyout{font-family:'JetBrains Mono';font-size:13px;background:var(--paper-2);border:1px dashed var(--line);border-radius:8px;padding:10px 14px;flex:1;min-width:220px;color:var(--ink-faint);word-break:break-all}
+.keyout.live{color:var(--teal);border-color:var(--teal);border-style:solid;background:var(--teal-tint)}
+.warn-key{font-size:12.5px;color:var(--pink);margin-top:10px;font-weight:600}
+
+/* terminal */
+.term{background:#0f0d0b;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-lift);margin:16px 0;border:1px solid #34291f}
+.term .tbar{background:#1a1511;padding:9px 14px;display:flex;gap:7px;align-items:center}
+.term .tbar i{width:11px;height:11px;border-radius:50%}
+.term .tbar i:nth-child(1){background:#ff5f56}.term .tbar i:nth-child(2){background:#ffbd2e}.term .tbar i:nth-child(3){background:#27c93f}
+.term .tbar span{margin-left:8px;font-family:'JetBrains Mono';font-size:12px;color:#9a8a78}
+.term pre{margin:0;padding:16px 18px;font-family:'JetBrains Mono';font-size:13px;line-height:1.85;color:#e8ddd0;overflow-x:auto}
+.term .pr{color:#27c93f}.term .cmt{color:#6f7d63}.term .ok{color:#7fc7e8}
+
+.run-steps{counter-reset:rs;display:grid;gap:10px;margin:16px 0}
+.run-steps .rs{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.run-steps .rs:before{counter-increment:rs;content:counter(rs);flex:none;width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.run-steps .rs b{display:block;margin-bottom:3px;font-size:14.5px}
+.run-steps .rs code{font-size:12.5px}
+.run-steps .rs p{margin:0;font-size:13.5px;color:var(--ink-soft)}
+
+/* LLM arena */
+.arena-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:0;margin:16px 0;align-items:stretch}
+.arena-side{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;transition:.25s}
+.arena-side.win{border-color:var(--teal);box-shadow:0 0 0 4px var(--teal-tint)}
+.arena-side .who{font-family:'JetBrains Mono';font-size:12px;font-weight:700;color:var(--ink-faint);margin-bottom:8px;display:flex;align-items:center;gap:6px;min-height:20px}
+.arena-side .who .reveal-tag{background:var(--orange-tint);color:var(--orange-deep);padding:2px 8px;border-radius:6px;font-size:11px}
+.arena-side .resp{font-size:14px;line-height:1.6;flex:1;white-space:pre-line;color:var(--ink)}
+.arena-side .resp .ph{color:var(--ink-faint);font-style:italic}
+.arena-side .voteb{margin-top:12px}
+.arena-vs{display:grid;place-items:center;font-family:'Fraunces';font-weight:900;font-size:22px;color:var(--orange);padding:0 10px}
+.arena-tally{display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.arena-tally .t{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px}
+.arena-tally .t b{font-family:'Fraunces';font-size:20px;color:var(--orange-deep);display:block;line-height:1}
+.typing{display:inline-block}
+.typing:after{content:'▋';animation:bl 1s steps(2) infinite;color:var(--orange)}
+@keyframes bl{50%{opacity:0}}
+
+/* copy button on code & terminal bars */
+.copybtn{margin-left:auto;font-family:'Manrope';font-weight:700;font-size:11.5px;border:1px solid #4a3c30;background:#2c241d;color:#e8ddd0;border-radius:7px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.copybtn:hover{background:#3a2f26;border-color:var(--orange)}
+.copybtn.done{background:var(--teal);border-color:var(--teal);color:#fff}
+
+@media(max-width:720px){
+  body{font-size:16px}
+  .arena-grid{grid-template-columns:1fr}.arena-vs{padding:8px 0}
+  .gradio .gbody{grid-template-columns:1fr}
+  .gradio .gcol.in{border-right:none;border-bottom:1px solid var(--line)}
+  .agenda .row{grid-template-columns:74px 1fr}
+  .bar-row .word{width:84px}
+  .arch{flex-direction:column}.arch-arrow{transform:rotate(90deg);padding:4px 0}
+  .senses{flex-direction:column}.arrowcol{transform:rotate(90deg)}
+  .sec-num{width:44px;height:44px;font-size:18px}
+}
+
+.promise strong,.industry strong{color:#fff}
+.row2{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.grow{flex:1;min-width:180px;width:auto!important}
+.small{font-size:13.5px;color:var(--ink-faint)}.btn:disabled{opacity:.45;cursor:default}
+select.text{width:100%;font:inherit;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)}
+#topnav nav{flex-wrap:nowrap;min-width:0}
+.sim h4{text-transform:none;font-size:17px}
+@media(max-width:720px){#topnav .brand{display:none}}
+footer{padding:30px 0;border-top:1px solid var(--line)}
+.sim-body input.text{margin-bottom:10px}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="topnav"><div class="wrap">
+  <div class="brand">Smart&nbsp;<b>Shop</b> · How the agent works</div>
+  <nav><a href="#steer">Steering</a><a href="#words">3 pieces</a><a href="#tools">Tools</a><a href="#agent">Loop</a><a href="#memory">Memory</a><a href="#quiz">Quiz</a><a href="#app">App</a><a href="#recap">Recap</a></nav>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker"><span class="dot"></span> Project 04 · Smart Shop Assistant</span>
+  <h1 class="title">From a model that <em>talks</em><br>to one that <em>looks things up</em>.</h1>
+  <p class="lede">How this shop assistant works: give a model <strong>tools</strong>, run what it asks for in a <strong>loop</strong>, and keep its <strong>memory</strong> for it.</p>
+  <div class="hero-meta"><span class="chip">About 30 minutes</span><span class="chip">3 things to click</span><span class="chip">Code from this project</span></div>
+  <div class="promise"><b>After this page you can</b><p>Explain what a <strong>tool</strong> is, why an agent needs a <strong>loop</strong> and how <strong>chat memory</strong> works. The demos run in your browser with scripted replies, so no API key is needed here.</p></div>
+</div></header>
+
+<section class="block reveal" id="agenda"><div class="wrap"><div class="sec-head accent"><div class="sec-num">0</div><div><div class="sec-time">Plan</div><h2>What is on this page</h2></div></div><div class="flow"><div class="step"><div class="n">1</div><div><b>Three ways to steer a model</b><p>Where this project sits.</p></div></div><div class="step"><div class="n">2</div><div><b>Three pieces</b><p>Model, tool, harness.</p></div></div><div class="step"><div class="n">3</div><div><b>Tools</b><p>Three functions the model can ask for.</p></div></div><div class="step"><div class="n">4</div><div><b>The loop</b><p>What makes it an agent.</p></div></div><div class="step"><div class="n">5</div><div><b>Memory</b><p>What actually gets sent.</p></div></div><div class="step"><div class="n">6</div><div><b>Tool or no tool?</b><p>Five questions.</p></div></div><div class="step"><div class="n">7</div><div><b>Chat app</b><p>The same agent behind a web page.</p></div></div></div></div></section>
+<section class="block reveal" id="steer"><div class="wrap"><div class="sec-head"><div class="sec-num">1</div><div><div class="sec-time">Block 1</div><h2>How do you make a model<br><em>do what you want?</em></h2></div></div><p class="big-p">There are three main ways to steer a model that someone else has already trained.</p><div class="takeaways"><div class="tk"><div class="e">A</div><b>Prompting</b><p>Tell it clearly, and give it tools. No training. This project does this.</p></div><div class="tk"><div class="e">B</div><b>RAG</b><p>Hand it your documents when you ask, so it answers from them.</p></div><div class="tk"><div class="e">C</div><b>Fine-tuning</b><p>Train it further on examples. Costly and rarely needed, so try it last.</p></div></div><div class="analogy teal"><div class="ico">ex</div><div><b>Example: a hotel front desk</b><p>"Reply politely and briefly" is prompting. Handing over this month's room-rate sheet is RAG. Training a new hire for weeks on your house style is fine-tuning.</p></div></div></div></section>
+<section class="block reveal" id="words"><div class="wrap"><div class="sec-head"><div class="sec-num">2</div><div><div class="sec-time">Block 2</div><h2>What are the three<br><em>pieces?</em></h2></div></div><p class="big-p">A model only writes text. An agent is <strong>model + harness + tools</strong>.</p><div class="flow"><div class="step"><div class="n">1</div><div><b>The model: <code>ChatGroq</code></b><p>Reads the messages and either answers or asks for a tool. It cannot run code.</p></div></div><div class="step"><div class="n">2</div><div><b>The tools: Python functions with <code>@tool</code></b><p>They fetch the facts the model does not have, such as your prices.</p></div></div><div class="step"><div class="n">3</div><div><b>The harness: your code around the model</b><p>Offers the tools, runs them, keeps the messages and decides when to stop.</p></div></div></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>terminal</span></div><pre>pip install langchain langchain-groq python-dotenv gradio</pre></div></div></section>
+<section class="block reveal" id="tools"><div class="wrap"><div class="sec-head accent"><div class="sec-num">3</div><div><div class="sec-time">Block 3</div><h2>How does a function<br>become a <em>tool?</em></h2></div></div><p class="big-p"><code>@tool</code> turns the function name, docstring and type hints into a description the model can read.</p><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>tools.py, step ③</span></div><pre># ③ Price of one item
+# Why: so the model can look up a real price instead of guessing one.
+# The docstring below is sent to the model, which uses it to pick the tool.
+@tool # Here @tool is used to mark the function as a tool that the model can use to get information about the price
+<span class="kw">def</span> get_price(item: str) -&gt; str:
+    <span class="st">"""Get the price in rupees of one shop item."""</span>
+    price = PRICES.get(item.lower())
+    <span class="kw">if</span> price <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="kw">return</span> <span class="st">f"</span><span class="st">We don't sell </span>{item}<span class="st">.</span><span class="st">"</span>
+    <span class="kw">return</span> <span class="st">f"</span>{item}<span class="st"> costs ₹</span>{price}<span class="st">.</span><span class="st">"</span></pre></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>tools.py, step ④</span></div><pre># ④ Stock of one item
+# Why: a price does not say whether the item can be bought today.
+@tool # Here @tool is used to mark the function as a tool that the model can use to get information about the stock
+<span class="kw">def</span> check_stock(item: str) -&gt; str:
+    <span class="st">"""Check how many units of one shop item are in stock."""</span>
+    count = STOCK.get(item.lower())
+    <span class="kw">if</span> count <span class="kw">is</span> <span class="kw">None</span>:
+        <span class="kw">return</span> <span class="st">f"</span><span class="st">We don't sell </span>{item}<span class="st">.</span><span class="st">"</span>
+    <span class="kw">if</span> count == 0:
+        <span class="kw">return</span> <span class="st">f"</span>{item}<span class="st"> is out of stock.</span><span class="st">"</span>
+    <span class="kw">return</span> <span class="st">f"</span>{item}<span class="st">: </span>{count}<span class="st"> in stock.</span><span class="st">"</span></pre></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>tools.py, step ⑤</span></div><pre># ⑤ Items within a budget
+# Why: answers "what can I buy?", where the shopper has no item name yet.
+# Sold-out items are left out because they cannot be bought.
+@tool
+<span class="kw">def</span> items_under(budget: int) -&gt; str:
+    <span class="st">"""List the in-stock shop items that cost at most the budget in rupees."""</span>
+    found = [<span class="st">f"</span>{item}<span class="st"> (₹</span>{price}<span class="st">)</span><span class="st">"</span> <span class="kw">for</span> item, price <span class="kw">in</span> PRICES.items()
+             <span class="kw">if</span> price &lt;= budget <span class="kw">and</span> STOCK[item] &gt; 0]
+    <span class="kw">if</span> <span class="kw">not</span> found:
+        <span class="kw">return</span> <span class="st">f"</span><span class="st">Nothing in stock costs ₹</span>{budget}<span class="st"> or less.</span><span class="st">"</span>
+    <span class="kw">return</span> <span class="st">", "</span>.join(found)</pre></div><div class="note"><div class="ico">!</div><div><b>The docstring is a prompt</b><p>The model cannot read your Python. It chooses from the name, the description and the input types. You never tell it which tool to use.</p></div></div></div></section>
+<section class="block reveal" id="agent"><div class="wrap"><div class="sec-head"><div class="sec-num">4</div><div><div class="sec-time">Block 4</div><h2>What makes it<br>an <em>agent?</em></h2></div></div><p class="big-p">The model asks, your code runs the tool, and the model is asked again. That repeats until it answers in words.</p><div class="arch"><div class="arch-box c1"><b>Question</b><small>user</small></div><div class="arch-arrow">&rarr;</div><div class="arch-box c2"><b>Model</b><small>asks for a tool?</small></div><div class="arch-arrow">&rarr;</div><div class="arch-box c3"><b>Your code</b><small>runs the tool</small></div><div class="arch-arrow">&rarr;</div><div class="arch-box c5"><b>Model again</b><small>answers or asks</small></div></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>agent.py, step ⑥: the model and its tools</span></div><pre># ⑥ The model, and the tools it is allowed to ask for
+# TOOLS tells the model what it may ask for. TOOLS_BY_NAME turns the name the
+# model sends back (text) into the tool we can run.
+TOOLS = [get_price, check_stock, items_under]
+TOOLS_BY_NAME = {t.name: t <span class="kw">for</span> t <span class="kw">in</span> TOOLS}
+
+model = ChatGroq(model=<span class="st">"openai/gpt-oss-120b"</span>).bind_tools(TOOLS)</pre></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>agent.py, step ⑦: run what it asks for</span></div><pre># ⑦ Run the tools the model asked for
+<span class="kw">def</span> run_tools(tool_calls):
+    <span class="st">"""Why: the model only asks for a tool, it cannot run it. We run it here.
+
+    Takes the model's requests and returns one ToolMessage for each, carrying
+    the request id so the model can match each result to its request.
+    """</span>
+    results = []
+    <span class="kw">for</span> call <span class="kw">in</span> tool_calls:
+        tool = TOOLS_BY_NAME.get(call[<span class="st">"name"</span>])
+        <span class="kw">if</span> tool <span class="kw">is</span> <span class="kw">None</span>:
+            results.append(ToolMessage(<span class="st">f"</span><span class="st">No tool named </span>{call[<span class="st">'name'</span>]}<span class="st">.</span><span class="st">"</span>,
+                                       tool_call_id=call[<span class="st">"id"</span>]))
+        <span class="kw">else</span>:
+            results.append(tool.invoke(call))  # returns a ToolMessage
+    <span class="kw">return</span> results</pre></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>agent.py, steps ⑧ and ⑨: the rules and the loop</span></div><pre># ⑧ The rules for the model, and a limit on the loop
+# Why: SYSTEM stops invented prices. MAX_ROUNDS stops an endless loop.
+SYSTEM = (<span class="st">"You are a shop assistant. Prices and stock come only from the tools. "</span>
+          <span class="st">"Never guess them."</span>)
+MAX_ROUNDS = 5
+
+
+# ⑨ The loop: ask, run tools, ask again, until the model answers
+<span class="kw">def</span> agent(question, history=(), llm=model):
+    <span class="st">"""Why: one model call only gets a tool request, not an answer. This loop
+    keeps going until the model replies in words.
+
+    history: earlier messages, because the model remembers nothing by itself.
+    llm: the model to use, so a test can pass a fake one.
+    """</span>
+    messages = [SystemMessage(SYSTEM), *history, HumanMessage(question)]
+    <span class="kw">for</span> _ <span class="kw">in</span> range(MAX_ROUNDS):
+        reply = llm.invoke(messages)
+        messages.append(reply)
+        <span class="kw">if</span> <span class="kw">not</span> reply.tool_calls:
+            <span class="kw">return</span> reply.text
+        messages += run_tools(reply.tool_calls)
+    <span class="kw">return</span> <span class="st">"Sorry, I couldn't work that out. Please ask in a simpler way."</span></pre></div><div class="sim" id="sim-agent"><div class="sim-head"><div class="t"><span class="live">Try it</span> Watch the loop go round</div><div class="hint">scripted: these are typical replies</div></div><div class="sim-body"><label class="lbl" for="q">Question</label><select class="text" id="q"><option>How much is the bag?</option><option>Is the hat available?</option><option>Is the bag in stock and how much is it?</option><option>What can I buy under 1000 rupees?</option><option>Hi!</option></select><div class="row2"><button class="btn" id="step">Next step</button><button class="btn ghost" id="stepReset">Reset</button></div><div class="react-stage" id="msgs"></div></div></div><div class="note"><div class="ico">!</div><div><b>Why a loop and not two calls</b><p>One question may need one tool, several tools one after another, or none. A limit of 5 rounds stops a confused model from looping forever.</p></div></div><div class="analogy gold"><div class="ico">ex</div><div><b>Example: order support</b><p>Give the same loop tools such as "look up order" and "check refund status", and a support bot answers from live records instead of guessing.</p></div></div></div></section>
+<section class="block reveal" id="memory"><div class="wrap"><div class="sec-head accent"><div class="sec-num">5</div><div><div class="sec-time">Block 5</div><h2>How does a chat bot<br><em>remember your name?</em></h2></div></div><p class="big-p">The model keeps nothing between calls. Your code keeps the past messages and sends them again with each new question.</p><div class="analogy purple"><div class="ico">ex</div><div><b>Think of a doctor with no memory</b><p>Before each visit you hand over the whole file. The doctor seems to know you only because the file came with you.</p></div></div><div class="sim" id="sim-memory">
+    <div class="sim-head"><div class="t"><span class="live">Try it</span> What gets sent</div><div class="hint">say "My name is Asha", then ask "What is my name?"</div></div>
+    <div class="sim-body">
+      <label><input type="checkbox" id="keep" checked> Send the history with each question</label>
+      <div class="row2"><input class="text grow" id="memIn" value="My name is Asha"><button class="btn" id="memSend">Send</button><button class="btn ghost" id="memReset">Reset</button></div>
+      <div class="def"><div class="lab">messages sent on the last call</div><div id="sent">Nothing sent yet.</div></div>
+      <div class="def"><div class="lab">scripted reply</div><p id="memReply">-</p></div>
+      <p class="small" id="memSize"></p>
+    </div>
+  </div>
+  <div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>app.py, step ⑫: clean the chat history</span></div><pre># ⑫ Turn Gradio's history into plain messages
+<span class="kw">def</span> to_messages(history):
+    <span class="st">"""Why: Gradio stores each message with extra fields, and its text as a list
+    of parts. The model needs only who spoke (role) and what was said (text).
+    """</span>
+    messages = []
+    <span class="kw">for</span> turn <span class="kw">in</span> history:
+        content = turn[<span class="st">"content"</span>]
+        <span class="kw">if</span> <span class="kw">not</span> isinstance(content, str):
+            content = <span class="st">" "</span>.join(p[<span class="st">"text"</span>] <span class="kw">for</span> p <span class="kw">in</span> content <span class="kw">if</span> p.get(<span class="st">"type"</span>) == <span class="st">"text"</span>)
+        messages.append({<span class="st">"role"</span>: turn[<span class="st">"role"</span>], <span class="st">"content"</span>: content})
+    <span class="kw">return</span> messages</pre></div><div class="note"><div class="ico">!</div><div><b>Cost grows with the chat</b><p>Every turn sends everything before it again, so long chats use more tokens per question.</p></div></div></div></section>
+<section class="block reveal" id="quiz"><div class="wrap"><div class="sec-head"><div class="sec-num">6</div><div><div class="sec-time">Block 6</div><h2>Tool or <em>no tool?</em></h2></div></div><p class="big-p">The tools are <code>get_price</code>, <code>check_stock</code> and <code>items_under</code>. Predict what the model will most likely do.</p><div class="sim" id="sim-quiz"><div class="sim-head"><div class="t"><span class="live">Quiz</span> Five questions</div><div class="hint" id="qNum"></div></div><div class="sim-body"><h4 id="qText"></h4><div class="row2"><button class="btn" id="yes">Calls a tool</button><button class="btn ghost" id="no">Just answers</button></div><p id="qWhy"></p><button class="btn ghost small" id="qNext" hidden>Next</button></div></div></div></section>
+<section class="block reveal" id="app"><div class="wrap"><div class="sec-head accent"><div class="sec-num">7</div><div><div class="sec-time">Block 7</div><h2>How do others<br><em>use it?</em></h2></div></div><p class="big-p">Gradio builds the chat page. You give it one function.</p><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>app.py, step ⑬: the chat function</span></div><pre># ⑬ The chat function
+<span class="kw">def</span> chat(message, history):
+    <span class="st">"""Why: connects the screen to the agent. Gradio calls it for each new
+    message and shows the text it returns. A Groq failure (rate limit, no
+    network, bad key) becomes a short message instead of a crash.
+    """</span>
+    <span class="kw">try</span>:
+        <span class="kw">return</span> agent(message, to_messages(history))
+    <span class="kw">except</span> APIError <span class="kw">as</span> error:
+        print(<span class="st">f"</span><span class="st">Groq error: </span>{error}<span class="st">"</span>)
+        <span class="kw">raise</span> gr.Error(<span class="st">"The model is not reachable right now. Please try again."</span>)</pre></div><div class="code"><div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span>app.py, step ⑭: the screen</span></div><pre># ⑭ The screen
+# Why: chat is only a function. ChatInterface builds the chat window around it.
+# The sign, shelf and colours come from theme.py.
+<span class="kw">with</span> gr.Blocks(title=<span class="st">"Smart Shop Assistant"</span>) <span class="kw">as</span> demo:
+    gr.HTML(header())
+    gr.ChatInterface(
+        fn=chat,
+        chatbot=gr.Chatbot(elem_id=<span class="st">"shop-chat"</span>, height=430, show_label=<span class="kw">False</span>,
+                           placeholder=<span class="st">"### Namaste! What are you looking for?"</span>),
+        textbox=gr.Textbox(elem_id=<span class="st">"shop-input"</span>, placeholder=<span class="st">"Ask about shoes, hat, bag, shorts or pants"</span>,
+                           submit_btn=<span class="kw">True</span>, show_label=<span class="kw">False</span>),
+        examples=[<span class="st">"How much is the bag?"</span>, <span class="st">"Is the hat available?"</span>,
+                  <span class="st">"What can I buy under 1000 rupees?"</span>],
+    )</pre></div><div class="term"><div class="tbar"><span>terminal, from the repository root</span></div><pre>python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env        # put your key after GROQ_API_KEY=
+cd projects/04-smart-shop-assistant
+python app.py</pre></div><div class="note"><div class="ico">!</div><div><b>Before you share the link</b><p><code>share=True</code> also prints a public link. Anyone with that link can send questions, and each one uses your Groq quota. Never commit <code>.env</code>.</p></div></div></div></section>
+<section class="block reveal" id="recap"><div class="wrap"><div class="sec-head"><div class="sec-num">8</div><div><div class="sec-time">Recap and next</div><h2>What should<br><em>stick?</em></h2></div></div><div class="takeaways"><div class="tk"><div class="e">1</div><b>Model</b><p>Chooses the tool and writes the answer.</p></div><div class="tk"><div class="e">2</div><b>Tool</b><p>A function plus a description.</p></div><div class="tk"><div class="e">3</div><b>Loop</b><p>Ask, run, ask again, stop.</p></div><div class="tk"><div class="e">4</div><b>Memory</b><p>You send the past messages again.</p></div></div><h3>Practice</h3><div class="flow"><div class="step"><div class="n">1</div><div><b>Add a fourth tool, such as <code>cheapest_item()</code></b><p>Write the function with <code>@tool</code> and a clear docstring, then add it to <code>TOOLS</code>. The loop does not change.</p></div></div><div class="step"><div class="n">2</div><div><b>Break the docstring on purpose</b><p>Make <code>check_stock</code>'s description vague and see what the model picks.</p></div></div></div></div></section>
+
+<footer><div class="wrap"><p class="small">The code is copied from the files of this project, without the terminal print lines. The replies in the demos are scripted examples.</p></div></footer>
+
+<script>
+const prog=document.getElementById('progress'),tnav=document.getElementById('topnav');
+addEventListener('scroll',()=>{const h=document.documentElement,sc=h.scrollTop,max=h.scrollHeight-h.clientHeight;prog.style.width=(sc/max*100)+'%';tnav.classList.toggle('show',sc>620);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+/* safety net: never let a section stay hidden (e.g. very tall sections / no-JS-observer) */
+function revealOnScreen(){var vh=innerHeight||document.documentElement.clientHeight;document.querySelectorAll('.reveal:not(.in)').forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.95&&r.bottom>0)el.classList.add('in');});}
+addEventListener('scroll',revealOnScreen,{passive:true});
+addEventListener('resize',revealOnScreen);
+addEventListener('load',revealOnScreen);
+revealOnScreen();
+
+/* inject a Copy button into every code/terminal block */
+(function(){
+  function add(barSel,wrapSel){
+    document.querySelectorAll(wrapSel).forEach(block=>{
+      const bar=block.querySelector(barSel),pre=block.querySelector('pre');
+      if(!bar||!pre||bar.querySelector('.copybtn'))return;
+      const b=document.createElement('button');b.className='copybtn';b.innerHTML='Copy';
+      b.addEventListener('click',()=>{
+        const txt=pre.innerText;
+        navigator.clipboard.writeText(txt).then(()=>{b.classList.add('done');b.innerHTML='Copied';setTimeout(()=>{b.classList.remove('done');b.innerHTML='Copy';},1600);})
+        .catch(()=>{const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');b.classList.add('done');b.innerHTML='Copied';setTimeout(()=>{b.classList.remove('done');b.innerHTML='Copy';},1600);}catch(e){}s.removeAllRanges();});
+      });
+      bar.appendChild(b);
+    });
+  }
+  add('.bar','.code');
+  add('.tbar','.term');
+})();
+</script>
+<script>
+const $=id=>document.getElementById(id);
+function card(box,type,role,text){const d=document.createElement('div');d.className='react-msg in '+type;const r=document.createElement('div');r.className='role';r.textContent=role;const t=document.createElement('div');t.textContent=text;d.append(r,t);box.appendChild(d);}
+
+/* 3. memory */
+(function(){
+  let history=[];
+  const system='You are a friendly assistant. Use the conversation history to stay consistent.';
+  function send(){
+    const q=$('memIn').value.trim();if(!q)return;
+    const past=$('keep').checked?history:[];
+    const messages=[['system',system],...past,['human',q]];
+    const box=$('sent');box.innerHTML='';
+    messages.forEach(m=>{const p=document.createElement('p');p.textContent=m[0]+': '+m[1];box.appendChild(p);});
+    let reply='Noted. (A real model would answer this.)';
+    const intro=q.match(/my name is (\w+)/i);
+    if(intro)reply='Hi '+intro[1]+'!';
+    else if(/my name/i.test(q)){
+      let name=null;past.forEach(m=>{const f=m[0]==='human'&&m[1].match(/my name is (\w+)/i);if(f)name=f[1];});
+      reply=name?'Your name is '+name+'.':'I do not know your name. Nothing in what you sent says it.';
+    }
+    $('memReply').textContent=reply;
+    const chars=messages.reduce((n,m)=>n+m[1].length,0);
+    $('memSize').textContent=`${messages.length} messages sent, about ${Math.ceil(chars/4)} tokens (rough rule: 4 characters each).`;
+    history.push(['human',q],['ai',reply]);
+    $('memIn').value='What is my name?';
+  }
+  $('memSend').addEventListener('click',send);
+  $('memIn').addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+  $('memReset').addEventListener('click',()=>{history=[];$('sent').textContent='Nothing sent yet.';$('memReply').textContent='-';$('memSize').textContent='';$('memIn').value='My name is Asha';});
+})();
+
+/* 4. agent stepper */
+(function(){
+  const box=$('msgs'),q=$('q');let steps=[],i=0;
+  const RUNS={
+    'How much is the bag?':{rounds:[[['get_price','item="bag"','bag costs ₹1420.']]],answer:'The bag costs ₹1,420.'},
+    'Is the hat available?':{rounds:[[['check_stock','item="hat"','hat is out of stock.']]],answer:'The hat is out of stock.'},
+    'Is the bag in stock and how much is it?':{rounds:[[['check_stock','item="bag"','bag: 3 in stock.']],[['get_price','item="bag"','bag costs ₹1420.']]],answer:'Yes, 3 are in stock, at ₹1,420 each.'},
+    'What can I buy under 1000 rupees?':{rounds:[[['items_under','budget=1000','shoes (₹799)']]],answer:'You can buy the shoes for ₹799.'},
+    'Hi!':{rounds:[],answer:'Hello! How can I help you today?'}
+  };
+  function plan(){
+    const run=RUNS[q.value],s=[['thought','messages: rules + question',q.value]];
+    let n=0;
+    run.rounds.forEach((calls,r)=>{
+      s.push(['action',`round ${r+1}: the model asks for a tool`,calls.map(c=>`${c[0]}(${c[1]})`).join('   ')]);
+      calls.forEach(c=>s.push(['obs',`your code runs ${c[0]} and adds the result`,c[2]]));
+      n=r+1;
+    });
+    s.push(['answer',`round ${n+1}: the model answers, so the loop stops`,run.answer]);
+    return s;
+  }
+  function reset(){steps=plan();i=0;box.innerHTML='';$('step').disabled=false;}
+  $('step').addEventListener('click',()=>{if(i<steps.length)card(box,...steps[i++]);if(i>=steps.length)$('step').disabled=true;});
+  $('stepReset').addEventListener('click',reset);q.addEventListener('change',reset);reset();
+})();
+
+/* 5. quiz */
+(function(){
+  const items=[
+    ['How much are the shorts?',true,'get_price: only the tool knows the price.'],
+    ['Good morning!',false,'A greeting needs no data.'],
+    ['Do you have the pants?',true,'check_stock: the price alone does not say if it is in stock.'],
+    ['What is your return policy?',false,'No tool covers this. The model has no real policy, so any detail it gives is a guess.'],
+    ['I have ₹500. What can I get?',true,'items_under with budget 500. It returns nothing to buy, because the only item that cheap is sold out.']
+  ];
+  let n=0,score=0;
+  function show(){$('qNum').textContent=`question ${n+1} of ${items.length}`;$('qText').textContent=items[n][0];$('qWhy').textContent='';$('qNext').hidden=true;$('yes').disabled=$('no').disabled=false;}
+  function answer(v){
+    const [,right,why]=items[n];if(v===right)score++;
+    $('yes').disabled=$('no').disabled=true;
+    $('qWhy').textContent=(v===right?'Correct. ':'Not quite. ')+why+(n===items.length-1?` Score: ${score} of ${items.length}.`:'');
+    $('qNext').textContent=n===items.length-1?'Play again':'Next';$('qNext').hidden=false;
+  }
+  $('yes').addEventListener('click',()=>answer(true));
+  $('no').addEventListener('click',()=>answer(false));
+  $('qNext').addEventListener('click',()=>{if(n===items.length-1){n=0;score=0;}else n++;show();});
+  show();
+})();
+</script>
+</body>
+</html>

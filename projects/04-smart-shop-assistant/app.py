@@ -1,10 +1,28 @@
 """The chat screen. It only shows messages: the thinking happens in the agent."""
 
+import os
+import sys
+
 import gradio as gr
+from dotenv import load_dotenv
 from groq import APIError
 
-from agent import agent  # or: from agent_prebuilt import agent
-from theme import CSS, HEAD, header
+
+# ㉑ Stop early, with a short message, if there is no key
+def require_key():
+    """Why: without a key, creating the model fails with a long traceback that
+    hides the fix. The placeholder copied from .env.example counts as missing.
+    """
+    if os.getenv("GROQ_API_KEY", "").strip() in ("", "your-groq-key-here"):
+        sys.exit("GROQ_API_KEY is missing. Get a free key at console.groq.com, then put it\n"
+                 "in the .env file at the repository root (copy .env.example to .env).")
+
+
+load_dotenv()
+require_key()  # must run before the agent creates the model
+
+from agent import agent  # noqa: E402  (or: from agent_prebuilt import agent)
+from theme import CSS, HEAD, header  # noqa: E402
 
 
 # ⑫ Turn Gradio's history into plain messages
