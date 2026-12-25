@@ -13,6 +13,13 @@ Each project is a small app you can run in a few minutes, with a short write-up 
 | 03 | [AI Arena Clone](projects/03-arena-clone) | Two real models answer one prompt, you vote without knowing who wrote what, then see the score | Gradio, Groq (gpt-oss-120b and Qwen 3.8 27B), SQLite | Built, not deployed yet |
 | 04 | [Smart Shop Assistant](projects/04-smart-shop-assistant) | A tool-using agent that answers price, stock and budget questions, built with its own loop and again with `create_agent` | LangChain, Groq (gpt-oss-120b), Gradio | Built, not deployed yet |
 
+### View in your browser
+
+Clicking an HTML file in this repository shows only its source. Use these links to see the pages:
+
+- [Smart Shop Assistant: how the agent works](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/how_the_agent_works.html), with small clickable demos
+- [Smart Shop Assistant: the whole flow](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/flow.html), an animated sequence diagram
+
 ## Roadmap
 
 LLM API calls -> small apps with a UI -> local models (Ollama) -> RAG -> tool use -> agents -> multi-agent workflows.
