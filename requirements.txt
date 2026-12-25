@@ -6,3 +6,6 @@ beautifulsoup4
 truststore
 pytest
 anthropic
+langchain
+langchain-openai
+langchain-groq

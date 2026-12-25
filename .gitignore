@@ -12,3 +12,5 @@ projects/02-website-summarizer/tests/fixtures/
 *.db
 *.db-wal
 *.db-shm
+data/
+
