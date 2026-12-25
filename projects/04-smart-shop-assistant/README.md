@@ -116,7 +116,7 @@ Two tests. They never call Groq: a fake model returns replies written in advance
 
 While the app runs, the terminal prints numbered lines, `[1]` to `[9]`, at each handover between the agent, the model and the tools.
 
-[`how_the_agent_works.html`](how_the_agent_works.html) explains tools, the loop and memory with small clickable demos. [`flow.html`](flow.html) is an interactive, animated sequence diagram with eight scenarios, the full API requests and responses and the source code. GitHub shows HTML as source, so download the file and open it in a browser.
+[`how_the_agent_works.html`](docs/how_the_agent_works.html) explains tools, the loop and memory with small clickable demos. [`flow.html`](flow.html) is an interactive, animated sequence diagram with eight scenarios, the full API requests and responses and the source code. GitHub shows HTML as source, so download the file and open it in a browser.
 
 ## What this project teaches
 

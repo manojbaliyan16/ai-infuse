@@ -13,4 +13,5 @@ projects/02-website-summarizer/tests/fixtures/
 *.db-wal
 *.db-shm
 data/
-
+# local rules for the coding assistant
+CLAUDE.md
