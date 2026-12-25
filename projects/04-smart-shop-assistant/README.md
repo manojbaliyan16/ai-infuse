@@ -2,6 +2,11 @@
 
 A chat assistant for a small shop, built as an **AI agent** with LangChain and Groq. Ask about a price, the stock or what fits your budget. Every number comes from the shop's own data through tools, not from the model's memory.
 
+**View in your browser:**
+
+- [How the agent works](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/how_the_agent_works.html): tools, the loop and memory, with small clickable demos.
+- [The whole flow](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/flow.html): an animated sequence diagram with eight scenarios, the full API requests and responses and the source code.
+
 ![Demo of the Smart Shop Assistant answering three questions](docs/demo.gif)
 
 The demo was recorded from the real app with real model replies.
@@ -115,11 +120,6 @@ Two tests. They never call Groq: a fake model returns replies written in advance
 ## Follow the code yourself
 
 While the app runs, the terminal prints numbered lines, `[1]` to `[9]`, at each handover between the agent, the model and the tools.
-
-Two interactive pages go further. They open in your browser:
-
-- [`how_the_agent_works.html`](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/how_the_agent_works.html): tools, the loop and memory, with small clickable demos.
-- [`flow.html`](https://manojbaliyan16.github.io/ai-infuse/projects/04-smart-shop-assistant/docs/flow.html): an animated sequence diagram with eight scenarios, the full API requests and responses and the source code.
 
 ## What this project teaches
 
