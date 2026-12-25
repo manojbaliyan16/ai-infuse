@@ -118,15 +118,61 @@ While the app runs, the terminal prints numbered lines, `[1]` to `[9]`, at each 
 
 [`flow.html`](flow.html) is an interactive, animated sequence diagram with eight scenarios, the full API requests and responses and the source code. GitHub shows HTML as source, so download the file and open it in a browser.
 
-## What I learned
+## What this project teaches
 
-- A model never runs a tool. It asks, and your code decides what happens.
-- The docstring of a `@tool` function is what the model reads to choose it.
-- LangChain can run the loop for you, but writing it once shows what it does.
+### What an agent is
 
-## Limits
+A model on its own only writes text. An agent is that model plus code that can act on what it writes: **model + harness + tools**.
 
-- Five made-up items, stored in the code. There is no database, cart or payment.
-- Groq's free plan has per-minute limits. Under heavy use a request is retried or fails.
-- The model words its answers differently each time.
-- The chat was checked in Google Chrome only.
+- **The model** reads the messages and decides: answer now, or ask for a tool.
+- **The harness** is the code around it. It offers the tools, runs them, keeps the messages and decides when to stop.
+- **The tools** are ordinary Python functions that fetch facts the model does not have.
+
+### Why tools are needed
+
+- The model does not know this shop's prices or stock. Without tools it could only guess.
+- With tools, every number comes from `catalog.py`.
+- A new ability is a new function added to the `TOOLS` list. The loop does not change.
+
+### Who chooses the tool
+
+**The model chooses, not the programmer.** The code never says "for a price question, call `get_price`". It hands over the list of tools with every call, and the model picks by reading each tool's name, description and input types.
+
+| Question | What the model picks |
+|---|---|
+| "How much is the bag?" | `get_price` |
+| "Is the hat available?" | `check_stock` |
+| "Hi!" | no tool, it just replies |
+
+- It can pick several tools for one question, together or one after another.
+- So the docstring of a `@tool` function matters: it is what the model reads to make the choice.
+- The model can only choose from the tools you offer.
+- You can force a choice when you need to, with `bind_tools(TOOLS, tool_choice="get_price")`, or `tool_choice="any"` to require some tool. This project leaves the choice to the model.
+
+### How a tool call works
+
+1. The model replies with a request: a tool name and its arguments. Nothing has run yet.
+2. The harness finds the function by that name in `TOOLS_BY_NAME`.
+3. The harness runs it on your machine.
+4. The result goes back as a `ToolMessage` carrying the same id as the request.
+
+### Why there is a loop
+
+One model call is often not enough. The first call may only return a tool request, and the answer comes after the model has seen the result.
+
+1. Send the messages to the model.
+2. If it asks for tools, run them, add the results and go back to step 1.
+3. If it replies in words, stop.
+
+The number of rounds is not known in advance, which is why it is a loop and not a fixed two calls. A limit of 5 rounds stops it from running forever.
+
+### Memory
+
+The model remembers nothing between calls. The harness sends the whole list of messages every time: the rules, the chat history, the question and the tool results. That is how "And the hat?" makes sense.
+
+### Building and testing
+
+- LangChain's `@tool` builds the tool description from the function, and `bind_tools` sends it to the model.
+- `create_agent` runs the same loop for you. Writing it once shows what it does.
+- A fake model lets you test the loop and tools without a key or internet.
+- Failures are part of the design: unknown items, unknown tools, endless loops and API errors all have an answer.
