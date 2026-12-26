@@ -12,6 +12,9 @@ main{display:grid;grid-template-columns:1fr 1fr;width:min(1180px,100%);height:mi
 main.big{width:100%;height:calc(100dvh - 40px);grid-template-columns:minmax(300px,1fr) 2fr}
 .talk{display:flex;flex-direction:column;min-height:0;min-width:0;padding:22px 24px 12px}
 h1{font:600 1.85rem/1.15 "Fraunces",Georgia,serif;letter-spacing:-.02em}
+.tagline{color:var(--lamp);font-weight:700;margin-top:2px}
+.talking .tagline{margin-bottom:10px}
+.talking h1{margin-bottom:0!important}
 .lead{color:var(--soft);font-size:14px;margin:8px 0 14px}
 .talking .lead{display:none}
 .talking h1{font-size:1.3rem;margin-bottom:10px}

@@ -1,4 +1,4 @@
-"""The retrieval steps of Chat with your PDF, as functions.
+"""The retrieval steps of Receipts, as functions.
 
 It exists so the screen (app.py) can call these steps, and so they can be tested without a browser.
 """

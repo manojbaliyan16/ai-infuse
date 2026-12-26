@@ -1,4 +1,6 @@
-# Chat with your PDF
+# Receipts
+
+**Ask your PDF. Get receipts.**
 
 Ask your PDFs a question and **watch the page answer**: the reply names the file and page, and the lines it came from light up on the page itself. Built as **retrieval-augmented generation (RAG)** with LangChain, Chroma and Groq.
 

@@ -1,4 +1,4 @@
-"""Chat with your PDF. Start it with: ../../.venv/bin/python app.py
+"""Receipts: ask your PDF, get receipts. Start it with: ../../.venv/bin/python app.py
 
 It exists to serve the screen in web/ and answer its requests. The work is done in handlers.py.
 """
