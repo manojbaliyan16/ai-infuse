@@ -1,0 +1,22 @@
+gradio>=6.0
+python-multipart
+python-dotenv
+pypdf
+pypdfium2
+pillow
+numpy
+sentence-transformers
+rank_bm25
+langchain>=1.0
+langchain-chroma
+langchain-huggingface
+langchain-text-splitters
+langchain-groq
+langchain-openai
+langchain-google-genai
+# Optional, install only for the setting that needs it
+# qdrant-client          # VECTOR_DB=qdrant
+# pinecone               # VECTOR_DB=pinecone
+# weaviate-client        # VECTOR_DB=weaviate
+# cohere                 # RERANKER_PROVIDER=cohere
+# pytest                 # to run the tests

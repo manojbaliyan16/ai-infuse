@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chat with your PDF</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <section class="talk">
+    <header>
+      <h1>Ask. Watch the page answer.</h1>
+      <p class="lead">Drop in your PDFs. Every answer lights up the exact lines it came from, so you never have to take it on trust.</p>
+    </header>
+    <div class="shelf">
+      <ul id="docs"></ul>
+      <label class="doc add"><b>+</b><span>Add your PDFs<small id="limit">up to 10</small></span><input id="file" type="file" accept=".pdf" multiple></label>
+    </div>
+    <div id="thread" aria-live="polite"></div>
+    <form id="composer">
+      <input id="question" autocomplete="off" placeholder="Ask your documents" aria-label="Question">
+      <button class="send" type="submit">Ask</button>
+    </form>
+    <footer>
+      <span>Questions and matching passages go to your model provider.</span>
+      <span><button type="button" id="settings-open">Settings</button><a href="/how">How it works</a></span>
+    </footer>
+  </section>
+
+  <section class="stage" aria-label="Page viewer">
+    <div class="tools" hidden>
+      <span id="v-name"></span>
+      <button id="prev" aria-label="Previous page">&lsaquo;</button>
+      <span class="tag" id="v-page"></span>
+      <button id="next" aria-label="Next page">&rsaquo;</button>
+      <button id="big" aria-pressed="false">Enlarge</button>
+    </div>
+    <div id="page"></div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <header><h2>Settings</h2><button>Close</button></header>
+    <label class="field" id="key-field" hidden>Your Groq, OpenAI or Gemini key
+      <input id="key" type="password" autocomplete="off" placeholder="Used for this visit only, never saved"></label>
+    <label class="check"><input type="checkbox" id="agent"><span><b>Search again if needed</b>The model judges what it found and rewrites the search. Uses more requests.</span></label>
+    <label class="field">Before searching
+      <select id="technique">
+        <option value="none">Search with your question (recommended)</option>
+        <option value="hyde">Also search with a drafted answer (HyDE)</option>
+        <option value="step-back">Also search a broader question (step-back)</option>
+      </select></label>
+    <label class="check"><input type="checkbox" id="graph"><span><b>Follow relationships</b>Uses the maps you built. Build one with the link button on a document.</span></label>
+  </form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>
