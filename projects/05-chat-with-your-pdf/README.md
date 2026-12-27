@@ -17,7 +17,7 @@ The demo was recorded from the real app with real model replies.
 
 | You do | The app does |
 |---|---|
-| Add up to 10 PDFs (20 MB, 500 pages each) | reads them, cuts them into passages and stores them per visitor |
+| Add up to 10 PDFs (20 MB, 700 pages each) | reads them, cuts them into passages and stores them per visitor |
 | Ask a question | searches all of them and answers only from what it finds |
 | Read the answer | shows the real page with the lines it used highlighted |
 | Ask something your files do not cover | says it could not find it |

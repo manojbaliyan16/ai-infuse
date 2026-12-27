@@ -60,7 +60,7 @@ CHUNK_OVERLAP = 100
 # How many chunks to add to the database in one call.
 BATCH_SIZE = 1000
 # The longest PDF accepted, so one upload cannot tie up the app.
-MAX_PAGES = 500
+MAX_PAGES = 700
 # PDFs often store "fi" or "fl" as one joined character, which keyword search would miss.
 LIGATURES = str.maketrans({
     "\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl", "\ufb03": "ffi",
