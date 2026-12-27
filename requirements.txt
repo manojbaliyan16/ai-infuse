@@ -1,11 +1,29 @@
-openai
-python-dotenv
-gradio
-requests
-beautifulsoup4
-truststore
-pytest
-anthropic
-langchain
-langchain-openai
-langchain-groq
+# Model APIs and settings
+openai                     # calls OpenAI-compatible APIs, including Groq
+python-dotenv              # loads API keys from .env
+
+# App and web pages
+gradio                     # the browser screens
+requests                   # downloads web pages
+beautifulsoup4             # pulls text out of HTML
+truststore                 # uses the system's certificates for HTTPS
+
+# Tests
+pytest                     # runs the tests
+
+# More model providers and LangChain
+anthropic                  # calls Claude models
+langchain                  # agents, tools and prompts
+langchain-openai           # LangChain connection to OpenAI
+langchain-groq             # LangChain connection to Groq
+
+# RAG (project 05)
+sentence-transformers      # local embedding and reranker models (installs torch)
+langchain-huggingface      # lets LangChain use those embedding models
+langchain-chroma           # Chroma vector database (installs chromadb)
+langchain-text-splitters   # cuts long text into chunks
+pypdf                      # reads text from PDF pages
+pypdfium2                  # draws PDF pages and finds lines on them
+rank_bm25                  # keyword search (BM25)
+qdrant-client              # other vector database, optional (VECTOR_DB=qdrant)
+langchain-google-genai     # calls Gemini models
