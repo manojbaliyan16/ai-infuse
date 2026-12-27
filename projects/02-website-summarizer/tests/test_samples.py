@@ -1,10 +1,10 @@
 import pytest
 
-from models import AppError
-from presets import TONES
-from samples import SAMPLES, demo_result, find_sample
-from scraper import MAX_CHARS
-from engine import verify_sections
+from summarizer.models import AppError
+from summarizer.answering.presets import TONES
+from summarizer.answering.samples import SAMPLES, demo_result, find_sample
+from summarizer.reading.scraper import MAX_CHARS
+from summarizer.answering.engine import verify_sections
 
 
 def test_there_are_three_samples_with_readable_text():

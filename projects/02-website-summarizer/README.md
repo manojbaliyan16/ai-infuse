@@ -38,15 +38,15 @@ link or text -> fetch and clean (first 5000 characters) -> model returns JSON wi
              -> check every quote and number against the page -> show confirmed claims with evidence
 ```
 
-| File | Job |
+| Where | Job |
 |------|-----|
-| `scraper.py` | fetch a page, strip menus and scripts, specific error messages |
-| `presets.py` | the six roles, the personalities and the prompt |
-| `providers.py` | one call for Groq, OpenAI or Anthropic, with fixed error messages |
-| `verify.py` | normalise text, find a quote on the page, check numbers |
-| `engine.py` | the whole run: fetch, ask, verify, retry once on an unreadable answer |
-| `samples.py` | three made-up sample pages with pre-written, checked examples |
-| `handlers.py`, `ui.py`, `view.py`, `theme.py` | the Gradio page, all HTML escaped |
+| `app.py` | start the app |
+| `summarizer/models.py` | the data passed between the parts |
+| `summarizer/reading/` | `scraper.py` fetches and cleans a page, `verify.py` finds quotes and checks numbers |
+| `summarizer/answering/` | `presets.py` roles and prompt, `providers.py` Groq, OpenAI or Anthropic, `engine.py` the whole run, `samples.py` checked examples |
+| `summarizer/screen/` | `ui.py`, `handlers.py`, `view.py`, `render.py`, `theme.py`, `tokens.py`: the Gradio page, all HTML escaped |
+| `practice/` | the first simple version: `app_simple.py`, `summarize.py` |
+| `dev/`, `tests/` | developer scripts and tests |
 
 Page text goes to the model only inside `<page>` tags and is treated as data, not instructions.
 

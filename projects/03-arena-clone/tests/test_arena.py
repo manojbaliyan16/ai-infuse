@@ -2,10 +2,10 @@ import threading
 
 import pytest
 
-import store
-from arena import cast_vote, start_battle
-from config import LABELS, MAX_PROMPT_CHARS, PAIR
-from models import Answer, AppError
+from arena_clone.battle import store
+from arena_clone.battle.arena import cast_vote, start_battle
+from arena_clone.config import LABELS, MAX_PROMPT_CHARS, PAIR
+from arena_clone.models import Answer, AppError
 
 KEY = "gsk_test_key"
 

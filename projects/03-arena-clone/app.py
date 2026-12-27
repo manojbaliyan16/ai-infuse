@@ -1,9 +1,9 @@
 """Start AI Arena Clone: ../../.venv/bin/python app.py"""
 from dotenv import load_dotenv
 
-from arena_css import ARENA_CSS
-from theme import CSS, HEAD, JS, build_theme
-from ui import build_app
+from arena_clone.screen.arena_css import ARENA_CSS
+from arena_clone.screen.theme import CSS, HEAD, JS, build_theme
+from arena_clone.screen.ui import build_app
 
 
 def launch_kwargs() -> dict:

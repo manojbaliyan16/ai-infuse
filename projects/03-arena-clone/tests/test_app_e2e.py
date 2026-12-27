@@ -7,11 +7,11 @@ import json
 import pytest
 from gradio_client import Client
 
-import store
+from arena_clone.battle import store
 from app import launch_kwargs
-from config import LABELS, PAIR
-from models import Answer, AppError
-from ui import build_app
+from arena_clone.config import LABELS, PAIR
+from arena_clone.models import Answer, AppError
+from arena_clone.screen.ui import build_app
 
 KEY = "gsk_secret_e2e_123"
 

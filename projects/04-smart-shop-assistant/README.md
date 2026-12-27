@@ -29,7 +29,7 @@ The demo was recorded from the real app with real model replies.
 | Part | Job | In this project |
 |---|---|---|
 | **Model** | decides whether a tool is needed and writes the answer. It cannot run code | `openai/gpt-oss-120b` on Groq |
-| **Harness** | gives the rules, keeps the messages, runs the tools, decides when to stop | `agent.py` |
+| **Harness** | gives the rules, keeps the messages, runs the tools, decides when to stop | `shop_assistant/agents/agent.py` |
 | **Tools** | get real facts | `tools.py` with `catalog.py` |
 
 The same flow as a sequence diagram:
@@ -87,13 +87,13 @@ Open the address it prints. Without a key, the app stops with a short message te
 
 | File | Job | Steps |
 |---|---|---|
-| `catalog.py` | shop data: prices and stock | ① ② |
-| `tools.py` | the three tools | ③ to ⑤ |
-| `agent.py` | the agent with our own loop | ⑥ to ⑨ |
-| `agent_prebuilt.py` | the same agent using LangChain's `create_agent` | ⑩ ⑪ |
+| `shop_assistant/shop/catalog.py` | shop data: prices and stock | ① ② |
+| `shop_assistant/agents/tools.py` | the three tools | ③ to ⑤ |
+| `shop_assistant/agents/agent.py` | the agent with our own loop | ⑥ to ⑨ |
+| `shop_assistant/agents/agent_prebuilt.py` | the same agent using LangChain's `create_agent` | ⑩ ⑪ |
 | `app.py` | the chat screen and the key check | ⑫ to ⑭, ㉑ |
-| `test_agent.py` | tests with a fake model | ⑮ to ⑱ |
-| `theme.py` | the look of the screen | ⑲ ⑳ |
+| `tests/test_agent.py` | tests with a fake model | ⑮ to ⑱ |
+| `shop_assistant/screen/theme.py` | the look of the screen | ⑲ ⑳ |
 
 The circled numbers are comments in the code, so you can read the files in order.
 
@@ -104,7 +104,7 @@ This is a learning project, so the same agent is built twice.
 - `agent.py` shows how an agent works: ask the model, run the tools it asks for, send the results back, repeat.
 - `agent_prebuilt.py` shows the usual way once that is understood: LangChain runs the loop.
 
-Both offer `agent(question, history)`. To try the second one in the app, change the import in `app.py` to `from agent_prebuilt import agent`.
+Both offer `agent(question, history)`. To try the second one in the app, change the import in `app.py` to `from shop_assistant.agents.agent_prebuilt import agent`.
 
 `agent_prebuilt.py` reuses `TOOLS`, `SYSTEM` and `MAX_ROUNDS` from `agent.py`, and importing `agent` also loads the key. Its `run_tools` and loop are not used there.
 
@@ -112,7 +112,7 @@ Both offer `agent(question, history)`. To try the second one in the app, change 
 
 ```bash
 cd projects/04-smart-shop-assistant
-python -m pytest test_agent.py -v
+python -m pytest tests/test_agent.py -v
 ```
 
 Two tests. They never call Groq: a fake model returns replies written in advance, while the loop and tools are the real code. One checks that the requested tool runs and its result reaches the model. The other checks that the loop stops at the round limit.

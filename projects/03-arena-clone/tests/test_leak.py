@@ -1,6 +1,6 @@
 import pytest
 
-from leak import names_itself
+from arena_clone.battle.leak import names_itself
 
 
 @pytest.mark.parametrize(

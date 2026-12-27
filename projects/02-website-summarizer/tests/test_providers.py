@@ -5,8 +5,8 @@ import httpx
 import openai
 import pytest
 
-from models import AppError, EmptyAnswerError
-from providers import PROVIDERS, generate
+from summarizer.models import AppError, EmptyAnswerError
+from summarizer.answering.providers import PROVIDERS, generate
 
 SECRET = "sk-secret-123"
 

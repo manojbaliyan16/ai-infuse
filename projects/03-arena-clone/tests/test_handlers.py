@@ -1,9 +1,9 @@
 import pytest
 
-import store
-from config import LABELS, PAIR
-from handlers import make_handlers
-from models import Answer
+from arena_clone.battle import store
+from arena_clone.config import LABELS, PAIR
+from arena_clone.screen.handlers import make_handlers
+from arena_clone.models import Answer
 
 ENV_KEY = "gsk_env_key_111"
 BOX_KEY = "gsk_box_key_222"
@@ -74,7 +74,7 @@ def test_an_empty_prompt_is_explained(make):
 
 
 def test_a_known_error_is_shown_as_an_alert_and_the_vote_buttons_stay_hidden(make):
-    from models import AppError
+    from arena_clone.models import AppError
 
     battle, _ = make(ask=fake_ask(error=AppError("Qwen hit Groq's rate limit")))
     status, answers, votes, battle_id, reveal = run(battle)[-1]

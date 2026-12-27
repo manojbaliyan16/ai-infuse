@@ -10,11 +10,11 @@ import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
-from models import Item, Result, Section
+from summarizer.models import Item, Result, Section
 from app import launch_kwargs
-from samples import demo_result
-from ui import build_app
-from view import render_empty_html, render_error_html, render_progress_html, render_result_html
+from summarizer.answering.samples import demo_result
+from summarizer.screen.ui import build_app
+from summarizer.screen.view import render_empty_html, render_error_html, render_progress_html, render_result_html
 
 SAMPLE = Result(
     role="Teacher",

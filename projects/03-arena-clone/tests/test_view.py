@@ -1,9 +1,9 @@
 from types import SimpleNamespace
 
-from config import LABELS, PAIR
-from models import Standing
-from scoring import standings
-from view import (
+from arena_clone.config import LABELS, PAIR
+from arena_clone.models import Standing
+from arena_clone.battle.scoring import standings
+from arena_clone.screen.view import (
     render_answers_html,
     render_empty_html,
     render_error_html,

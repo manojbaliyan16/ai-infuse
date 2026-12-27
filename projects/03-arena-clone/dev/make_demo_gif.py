@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 import cdp  # noqa: E402
 from app import launch_kwargs  # noqa: E402
-from ui import build_app  # noqa: E402
+from arena_clone.screen.ui import build_app  # noqa: E402
 
 FAKE = "--fake" in sys.argv
 OUT = sys.argv[sys.argv.index("--fake") + 1] if FAKE else os.path.join(ROOT, "docs", "demo.gif")
@@ -33,7 +33,7 @@ FONT = next((p for p in ("/System/Library/Fonts/Helvetica.ttc", "/System/Library
 os.environ["ARENA_DB"] = str(Path(tempfile.mkdtemp()) / "demo.db")
 if FAKE:
     from dev_fake import fake_ask  # noqa: E402
-    from config import PAIR  # noqa: E402
+    from arena_clone.config import PAIR  # noqa: E402
 
     demo = build_app(ask=fake_ask, list_models=lambda key: list(PAIR), env={"GROQ_API_KEY": "not-a-key"})
 else:

@@ -1,7 +1,7 @@
 import pytest
 
-from models import AppError
-from presets import PRESETS, STYLES, TONES, build_system_prompt
+from summarizer.models import AppError
+from summarizer.answering.presets import PRESETS, STYLES, TONES, build_system_prompt
 
 
 def test_there_are_six_roles():

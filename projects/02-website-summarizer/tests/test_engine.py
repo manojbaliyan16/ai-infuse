@@ -2,10 +2,10 @@ import json
 
 import pytest
 
-from engine import parse_model_output, run, verify_sections
-from models import AppError, EmptyAnswerError, Item, Page, Section
-from presets import PRESETS, STYLES, TONES
-from scraper import MAX_CHARS
+from summarizer.answering.engine import parse_model_output, run, verify_sections
+from summarizer.models import AppError, EmptyAnswerError, Item, Page, Section
+from summarizer.answering.presets import PRESETS, STYLES, TONES
+from summarizer.reading.scraper import MAX_CHARS
 
 
 PAGE_TEXT = (

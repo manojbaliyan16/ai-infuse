@@ -4,11 +4,11 @@ from pathlib import Path
 
 import pytest
 
-import engine
-from handlers import generate, split_source, write_markdown
-from samples import SAMPLES
-from models import AppError, Item, Page, Result, Section
-from render import result_to_markdown
+from summarizer.answering import engine
+from summarizer.screen.handlers import generate, split_source, write_markdown
+from summarizer.answering.samples import SAMPLES
+from summarizer.models import AppError, Item, Page, Result, Section
+from summarizer.screen.render import result_to_markdown
 
 
 KEY = "sk-secret-123"

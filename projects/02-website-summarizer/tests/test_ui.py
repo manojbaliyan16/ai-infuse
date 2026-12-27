@@ -1,7 +1,7 @@
-from presets import PRESETS
-from samples import SAMPLES
-from ui import FOOTER_HTML, HEADER_HTML, build_app
-from view import render_empty_html
+from summarizer.answering.presets import PRESETS
+from summarizer.answering.samples import SAMPLES
+from summarizer.screen.ui import FOOTER_HTML, HEADER_HTML, build_app
+from summarizer.screen.view import render_empty_html
 
 
 def components_by_id(demo):

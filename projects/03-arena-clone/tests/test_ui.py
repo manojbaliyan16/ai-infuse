@@ -1,10 +1,10 @@
 import json
 import re
 
-from arena_css import ARENA_CSS
-from config import LABELS, PAIR
-from ui import FOOTER_HTML, HEADER_HTML, build_app
-from view import render_empty_html
+from arena_clone.screen.arena_css import ARENA_CSS
+from arena_clone.config import LABELS, PAIR
+from arena_clone.screen.ui import FOOTER_HTML, HEADER_HTML, build_app
+from arena_clone.screen.view import render_empty_html
 
 
 def parts(demo):

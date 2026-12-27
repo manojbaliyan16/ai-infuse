@@ -13,9 +13,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from app import launch_kwargs
-from config import PAIR
+from arena_clone.config import PAIR
 from dev_fake import fake_ask
-from ui import build_app
+from arena_clone.screen.ui import build_app
 
 if __name__ == "__main__":
     port = int(sys.argv[1])

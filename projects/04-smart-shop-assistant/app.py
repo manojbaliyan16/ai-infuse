@@ -21,8 +21,8 @@ def require_key():
 load_dotenv()
 require_key()  # must run before the agent creates the model
 
-from agent import agent  # noqa: E402  (or: from agent_prebuilt import agent)
-from theme import CSS, HEAD, header  # noqa: E402
+from shop_assistant.agents.agent import agent  # noqa: E402  (or: from shop_assistant.agents.agent_prebuilt import agent)
+from shop_assistant.screen.theme import CSS, HEAD, header  # noqa: E402
 
 
 # ⑫ Turn Gradio's history into plain messages

@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont  # noqa: E402
 
 import cdp  # noqa: E402
 from app import launch_kwargs  # noqa: E402
-from ui import build_app  # noqa: E402
+from summarizer.screen.ui import build_app  # noqa: E402
 
 WIDTH, HEIGHT, OUT_WIDTH = 1280, 1190, 960
 OUT = os.path.join(ROOT, "docs", "demo.gif")

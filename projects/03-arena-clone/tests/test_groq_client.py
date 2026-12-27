@@ -4,9 +4,9 @@ import httpx
 import openai
 import pytest
 
-from config import LABELS, MAX_TOKENS, PAIR, PARAMS, SYSTEM_PROMPT
-from groq_client import ask, list_models
-from models import AppError
+from arena_clone.config import LABELS, MAX_TOKENS, PAIR, PARAMS, SYSTEM_PROMPT
+from arena_clone.battle.groq_client import ask, list_models
+from arena_clone.models import AppError
 
 SECRET = "gsk_secret_123"
 

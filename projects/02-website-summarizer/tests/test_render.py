@@ -1,5 +1,5 @@
-from models import Item, Result, Section
-from render import result_to_markdown
+from summarizer.models import Item, Result, Section
+from summarizer.screen.render import result_to_markdown
 
 
 def make_result(truncated=False):

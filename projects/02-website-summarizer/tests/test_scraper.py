@@ -4,8 +4,8 @@ import socket
 import pytest
 import requests
 
-import scraper
-from models import AppError
+from summarizer.reading import scraper
+from summarizer.models import AppError
 
 
 class FakeResponse:

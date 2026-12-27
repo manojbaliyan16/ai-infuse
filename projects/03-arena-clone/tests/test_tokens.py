@@ -1,6 +1,6 @@
 import re
 
-from tokens import TEXT_PAIRS, TOKENS, UI_PAIRS, contrast_ratio
+from arena_clone.screen.tokens import TEXT_PAIRS, TOKENS, UI_PAIRS, contrast_ratio
 
 
 def test_contrast_ratio_matches_the_wcag_reference_values():

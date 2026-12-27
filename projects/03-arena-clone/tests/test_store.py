@@ -2,8 +2,8 @@ import threading
 
 import pytest
 
-import store
-from models import AppError, Battle
+from arena_clone.battle import store
+from arena_clone.models import AppError, Battle
 
 
 @pytest.fixture

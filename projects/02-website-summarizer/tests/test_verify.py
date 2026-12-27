@@ -1,4 +1,4 @@
-from verify import normalize, numbers_in, numbers_supported, quote_in_page
+from summarizer.reading.verify import normalize, numbers_in, numbers_supported, quote_in_page
 
 
 def test_normalize_collapses_whitespace_and_lowercases():

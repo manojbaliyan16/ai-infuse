@@ -6,8 +6,8 @@ import pytest
 from gradio_client import Client
 
 from app import launch_kwargs
-from models import AppError, Item, Result, Section
-from ui import build_app
+from summarizer.models import AppError, Item, Result, Section
+from summarizer.screen.ui import build_app
 
 KEY = "sk-secret-123"
 

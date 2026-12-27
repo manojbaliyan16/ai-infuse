@@ -1,4 +1,4 @@
-from clean import clean_answer
+from arena_clone.battle.clean import clean_answer
 
 
 def test_a_normal_answer_is_only_trimmed():

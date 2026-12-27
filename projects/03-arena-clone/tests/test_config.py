@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from config import KEY_HELP, LABELS, PAIR, PARAMS, SYSTEM_PROMPT, db_path
+from arena_clone.config import KEY_HELP, LABELS, PAIR, PARAMS, SYSTEM_PROMPT, db_path
 
 
 def test_the_pair_is_two_different_models():

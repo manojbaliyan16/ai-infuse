@@ -1,7 +1,7 @@
 import re
 
-from models import Item, Result, Section
-from view import (
+from summarizer.models import Item, Result, Section
+from summarizer.screen.view import (
     error_hint,
     provider_note_html,
     render_empty_html,
@@ -137,7 +137,7 @@ def test_provider_note_is_honest_about_what_was_tested():
 
 
 def test_an_example_result_says_no_model_was_used():
-    from models import Item, Result, Section
+    from summarizer.models import Item, Result, Section
 
     result = Result(role="General (example)", source="Sample page", title="T", sections=[Section("Summary", "grounded", [Item("A", "quote a quote a")])], confirmed=1, total=1, truncated=False)
     html = render_result_html(result)

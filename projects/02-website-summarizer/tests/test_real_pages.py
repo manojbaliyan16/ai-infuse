@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from verify import quote_in_page
+from summarizer.reading.verify import quote_in_page
 
 FIXTURES = Path(__file__).parent / "fixtures"
 CASES = ["wikipedia_python", "paulgraham_greatwork"]

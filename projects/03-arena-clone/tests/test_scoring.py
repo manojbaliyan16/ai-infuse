@@ -1,7 +1,7 @@
 import pytest
 
-from config import LABELS, PAIR
-from scoring import standings, verdict, wilson_interval
+from arena_clone.config import LABELS, PAIR
+from arena_clone.battle.scoring import standings, verdict, wilson_interval
 
 A, B = PAIR
 

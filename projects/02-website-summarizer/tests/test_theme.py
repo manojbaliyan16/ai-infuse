@@ -1,7 +1,7 @@
 import re
 
-from theme import CSS, HEAD, JS, build_theme
-from tokens import TOKENS
+from summarizer.screen.theme import CSS, HEAD, JS, build_theme
+from summarizer.screen.tokens import TOKENS
 
 
 def test_css_defines_every_token_as_a_variable():

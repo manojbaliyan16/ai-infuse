@@ -1,6 +1,6 @@
 """Start AI Cited Summarizer: ../../.venv/bin/python app.py"""
-from theme import CSS, HEAD, JS, build_theme
-from ui import build_app
+from summarizer.screen.theme import CSS, HEAD, JS, build_theme
+from summarizer.screen.ui import build_app
 
 
 def launch_kwargs() -> dict:
