@@ -27,3 +27,10 @@ pypdfium2                  # draws PDF pages and finds lines on them
 rank_bm25                  # keyword search (BM25)
 qdrant-client              # other vector database, optional (VECTOR_DB=qdrant)
 langchain-google-genai     # calls Gemini models
+# Writes synthetic DLT files for the project 06 tests
+pydlt==0.3.5
+# Parses the C++ code of the repos (project 06)
+tree-sitter==0.27.0
+tree-sitter-cpp==0.23.4
+# Local MCP server that Copilot connects to (project 06)
+mcp==2.4.1
