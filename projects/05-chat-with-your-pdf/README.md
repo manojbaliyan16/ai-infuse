@@ -4,11 +4,6 @@
 
 Ask your PDFs a question and **watch the page answer**: the reply names the file and page, and the lines it came from light up on the page itself. Built as **retrieval-augmented generation (RAG)** with LangChain, Chroma and Groq.
 
-**View in your browser:**
-
-- [How it works](https://manojbaliyan16.github.io/ai-infuse/projects/05-chat-with-your-pdf/docs/how_it_works.html): from why RAG exists to the running app: embeddings, chunking, vector databases, hybrid search, reranking and agents, each with a clickable demo.
-- [Every call, with the code](https://manojbaliyan16.github.io/ai-infuse/projects/05-chat-with-your-pdf/docs/flow_player.html): an animated diagram of 56 calls with play, pause and speed, and the source line beside each one.
-
 ![Demo of the app answering two questions and highlighting the lines on the page](docs/demo.gif)
 
 The demo was recorded from the real app with real model replies.
