@@ -3,7 +3,7 @@
 It exists so every limit and error message can be tested without opening a browser.
 """
 
-# (79) Import logging, file paths and the steps built so far.
+# ② Import logging, file paths and the steps built so far.
 import logging
 from pathlib import Path
 
@@ -15,12 +15,12 @@ from chat_pdf.answering.agent import stream_agent
 from chat_pdf.answering.answer import is_refusal, standalone_question, stream_answer
 from chat_pdf.answering.providers import get_llm
 
-# (80) The limits for one user.
+# ㉔ The limits for one user.
 MAX_FILES = 10
 MAX_MB = 20
 
 
-# (81) Open a user's collection, filling it again if the settings changed.
+# ㊱ Open a user's collection, filling it again if the settings changed.
 def open_library(user_id, folder=rag.DB_DIR):
     """What: opens the collection for the current settings. An empty one is filled from the kept PDFs.
 
@@ -38,7 +38,7 @@ def open_library(user_id, folder=rag.DB_DIR):
     return db
 
 
-# (82) Add the chosen PDFs one by one, so one bad file does not stop the others.
+# ㊹ Add the chosen PDFs one by one, so one bad file does not stop the others.
 def upload(user_id, paths, folder=rag.DB_DIR):
     """What: stores each PDF and reports what happened to each one.
 
@@ -74,7 +74,7 @@ def upload(user_id, paths, folder=rag.DB_DIR):
     return "\n".join(lines) or "No file chosen.", rag.list_files(db)
 
 
-# (83) Remove one document.
+# (87) Remove one document.
 def remove(user_id, file, folder=rag.DB_DIR):
     """What: deletes one of the user's documents.
 
@@ -93,7 +93,7 @@ def remove(user_id, file, folder=rag.DB_DIR):
     return f"{file}: removed.", rag.list_files(db)
 
 
-# (84) Say which lines of which pages an answer rests on.
+# (77) Say which lines of which pages an answer rests on.
 def cited(user_id, reply, sources, folder=rag.DB_DIR):
     """What: for up to four cited pages, returns the file, page and boxes around the matching lines.
 
@@ -124,7 +124,7 @@ def cited(user_id, reply, sources, folder=rag.DB_DIR):
     return result
 
 
-# (85) Answer one question as it is written, turning every failure into a readable message.
+# (60) Answer one question as it is written, turning every failure into a readable message.
 def events(user_id, question, llm=None, folder=rag.DB_DIR, history=None, api_key=None,
            mode="standard", technique="none", use_graph=False):
     """What: yields {"answer", "steps"} while the model writes, then one with "done" and its "sources".
@@ -174,7 +174,7 @@ def events(user_id, question, llm=None, folder=rag.DB_DIR, history=None, api_key
         yield {"done": True, "error": "The model could not be reached. Check your key and connection, then try again."}
 
 
-# (86) Build the relationship graph for one document.
+# (93) Build the relationship graph for one document.
 def build_graph(user_id, file, folder=rag.DB_DIR, api_key=None, llm=None):
     """What: extracts relationships from the chosen document, with a message about the outcome.
 
@@ -200,7 +200,7 @@ def build_graph(user_id, file, folder=rag.DB_DIR, api_key=None, llm=None):
     return f"{file}: {count} relationships found.{note}"
 
 
-# (87) The same for callers that only want the finished answer.
+# (103) The same for callers that only want the finished answer.
 def ask(user_id, question, llm=None, folder=rag.DB_DIR, history=None):
     """What: runs events to the end.
 

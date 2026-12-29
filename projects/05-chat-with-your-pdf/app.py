@@ -3,7 +3,7 @@
 It exists to serve the screen in web/ and answer its requests. The work is done in handlers.py.
 """
 
-# (88) Import the server, the screen library and the actions.
+# ① Import the server, the screen library and the actions.
 import json
 import os
 import secrets
@@ -29,7 +29,7 @@ HERE = Path(__file__).parent
 WEB = HERE / "web"
 
 
-# (89) What the screen sends with a question.
+# (58) What the screen sends with a question.
 class Question(BaseModel):
     """What: the fields of one question. Why: the server checks their types before anything runs."""
 
@@ -41,7 +41,7 @@ class Question(BaseModel):
     key: str = ""
 
 
-# (90) What the screen sends to build a graph.
+# (91) What the screen sends to build a graph.
 class GraphRequest(BaseModel):
     """What: which document to map. Why: checked like a question."""
 
@@ -49,7 +49,7 @@ class GraphRequest(BaseModel):
     key: str = ""
 
 
-# (91) Find or create the visitor's id.
+# ㉝ Find or create the visitor's id.
 def user_of(request: Request, response: Response | None = None):
     """What: reads the id from the browser's cookie, giving a long random one to a new visitor.
 
@@ -69,7 +69,7 @@ def user_of(request: Request, response: Response | None = None):
     return user_id
 
 
-# (92) List a user's documents with their page counts.
+# ㉟ List a user's documents with their page counts.
 def documents(user_id):
     """What: returns {"name", "pages"} for each stored file.
 
@@ -91,7 +91,7 @@ def documents(user_id):
     return result
 
 
-# (93) Build the server and its routes.
+# ㉚ Build the server and its routes.
 def build_app():
     """What: serves the screen, its data and the "How it works" page.
 
@@ -102,6 +102,7 @@ def build_app():
     server = gr.Server()
     server.mount("/static", StaticFiles(directory=WEB), name="static")
 
+    # ㉛ Send the screen.
     @server.get("/")
     def home():
         """What: sends the screen. Why: this replaces Gradio's own page.
@@ -110,6 +111,7 @@ def build_app():
         """
         return FileResponse(WEB / "index.html")
 
+    # ㉜ Start the visitor's session.
     @server.get("/api/session")
     def session(request: Request, response: Response):
         """What: starts the visitor's session. Why: the screen needs to know if a key box is wanted.
@@ -121,6 +123,7 @@ def build_app():
         user_of(request, response)
         return {"shared": providers.is_shared(), "maxFiles": handlers.MAX_FILES, "maxMb": handlers.MAX_MB}
 
+    # ㉞ List the visitor's documents.
     @server.get("/api/documents")
     def list_documents(request: Request):
         """What: lists the documents. Why: for the shelf.
@@ -130,6 +133,7 @@ def build_app():
         """
         return documents(user_of(request))
 
+    # ㊸ Take the uploaded PDFs.
     @server.post("/api/documents")
     def upload(request: Request, files: list[UploadFile] = File(...)):
         """What: saves each upload to a temporary folder and adds it. Why: limits are checked while reading.
@@ -148,6 +152,7 @@ def build_app():
                 messages.append(handlers.upload(user_id, [path])[0])
         return {"messages": messages}
 
+    # (86) Remove a document.
     @server.delete("/api/documents/{name}")
     def delete(name: str, request: Request):
         """What: removes one document. Why: the user's choice.
@@ -161,6 +166,7 @@ def build_app():
             raise HTTPException(404, "No such document.")
         return {"message": handlers.remove(user_id, name)[0]}
 
+    # (55) Send the picture of one page.
     @server.get("/api/page")
     def page(file: str, number: int, request: Request):
         """What: sends the picture of one page. Why: the viewer. Only your own files are served.
@@ -181,6 +187,7 @@ def build_app():
         return Response(pages.base64.b64decode(picture), media_type="image/png",
                         headers={"Cache-Control": "private, no-store"})
 
+    # (59) Take a question and stream the answer.
     @server.post("/api/ask")
     def ask(body: Question, request: Request):
         """What: streams the answer, one JSON object per line. Why: the reply appears as it is written.
@@ -194,6 +201,7 @@ def build_app():
                                  use_graph=body.graph)
         return StreamingResponse((json.dumps(event) + "\n" for event in stream), media_type="application/x-ndjson")
 
+    # (92) Build a document's relationship graph.
     @server.post("/api/graph")
     def build_graph(body: GraphRequest, request: Request):
         """What: maps the relationships of one document. Why: on request, as it costs model calls.
@@ -207,6 +215,7 @@ def build_app():
     return gr.mount_gradio_app(server, build_how_page(), path="/how", theme=THEME, css=CSS)
 
 
+# ㉖ Start the program: optional tracing, delete old users' data, then serve.
 if __name__ == "__main__":
     if os.getenv("TRACE") == "1":
         tracing.start()

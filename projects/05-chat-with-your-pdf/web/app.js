@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 const state = { docs: [], history: [], file: null, page: 1, marks: {}, busy: false };
 
-// (94) Build an element with attributes and children.
+// (127) Build an element with attributes and children.
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(props)) {
@@ -16,7 +16,7 @@ function el(tag, props = {}, ...children) {
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 const pageUrl = (file, page) => `/api/page?file=${encodeURIComponent(file)}&number=${page}`;
 
-// (95) Call the server and explain a failure in words.
+// (128) Call the server and explain a failure in words.
 async function api(path, options = {}) {
   const reply = await fetch(path, options);
   if (!reply.ok) throw new Error((await reply.json().catch(() => ({}))).detail || "The server did not answer. Try again.");
@@ -24,7 +24,7 @@ async function api(path, options = {}) {
 }
 const json = body => ({ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
 
-// (96) Turn the model's simple Markdown into elements, with a clickable chip at each citation.
+// (129) Turn the model's simple Markdown into elements, with a clickable chip at each citation.
 function answerNodes(text, sources) {
   const inline = line => {
     // single asterisks mean italics, which are not shown: drop them and keep **bold**
@@ -57,7 +57,7 @@ function answerNodes(text, sources) {
   return nodes;
 }
 
-// (97) The shelf of documents, each with a picture of its first page.
+// (130) The shelf of documents, each with a picture of its first page.
 function renderDocs() {
   $("#docs").replaceChildren(...state.docs.map(d => el("li", { class: "doc", "aria-current": String(d.name === state.file) },
     el("button", { type: "button", title: d.name, onclick: () => open({ file: d.name, page: 1 }) },
@@ -68,14 +68,14 @@ function renderDocs() {
       el("button", { title: "Map relationships", "aria-label": `Map relationships in ${d.name}`, onclick: () => buildGraph(d.name) }, "⛓")))));
 }
 
-// (99) A line in the conversation that is not an answer.
+// (131) A line in the conversation that is not an answer.
 function notice(text, kind = "wait") {
   const node = el("div", { class: "a " + kind }, text);
   $("#thread").append(node); node.scrollIntoView({ block: "end" });
   return node;
 }
 
-// (100) Ask a question and fill the answer as it arrives.
+// (132) Ask a question and fill the answer as it arrives.
 async function ask(question) {
   question = question.trim();
   if (!question || state.busy) return;
@@ -106,7 +106,7 @@ async function ask(question) {
   state.busy = false; $(".send").disabled = false;
 }
 
-// (101) Draw one update of an answer.
+// (133) Draw one update of an answer.
 function show(answer, event) {
   const sources = event.sources || [];
   answer.className = event.error ? "a error" : "a";
@@ -122,7 +122,7 @@ function show(answer, event) {
   $("#thread").scrollTop = $("#thread").scrollHeight;
 }
 
-// (102) Show one page and bring its marked lines into view.
+// (134) Show one page and bring its marked lines into view.
 function open(source) {
   state.file = source.file; state.page = source.page;
   if (source.boxes) state.marks[`${source.file}:${source.page}`] = source.boxes;
@@ -146,7 +146,7 @@ function renderPage() {
   image.onload = () => { const first = sheet.querySelector(".hl"); $("#page").scrollTop = first ? Math.max(0, first.offsetTop - $("#page").clientHeight / 2) : 0; };
 }
 
-// (103) Documents: list, add, remove, map.
+// (135) Documents: list, add, remove, map.
 async function refresh() {
   state.docs = await api("/api/documents");
   renderDocs(); renderPage();

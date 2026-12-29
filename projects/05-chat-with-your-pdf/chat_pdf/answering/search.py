@@ -3,7 +3,7 @@
 It exists separately from storage so the way we search can improve without changing how documents are saved.
 """
 
-# ㊹ Import the document type, the keyword ranker and the reranking model.
+# ⑱ Import the document type, the keyword ranker and the reranking model.
 import os
 import re
 from functools import lru_cache
@@ -12,7 +12,7 @@ from langchain_core.documents import Document
 from rank_bm25 import BM25Okapi
 from sentence_transformers import CrossEncoder
 
-# ㊺ Settings, chosen on the tune half of the test questions.
+# ⑲ Settings, chosen on the tune half of the test questions.
 RERANKER = "cross-encoder/ms-marco-MiniLM-L6-v2"
 # How many candidates are taken before reranking, and how many passages are sent to the model.
 CANDIDATES = 25
@@ -24,7 +24,7 @@ STOP = set("a an and are as at be by can do does for from has have how i in is i
            "there this to was we what when where which who why will with you your".split())
 
 
-# ㊻ Take the closest chunks from all of the user's documents.
+# (68) Take the closest chunks from all of the user's documents.
 def search(db, question, k=CANDIDATES):
     """What: returns up to k (chunk, distance) pairs from every stored PDF, closest first.
 
@@ -38,7 +38,7 @@ def search(db, question, k=CANDIDATES):
     return db.similarity_search_with_score(question, k=k)
 
 
-# ㊼ Break text into the words keyword search compares.
+# (70) Break text into the words keyword search compares.
 def tokens(text):
     """What: lower-cases and splits into words, keeping codes such as BS-4471 whole.
 
@@ -50,7 +50,7 @@ def tokens(text):
     return [word for word in re.findall(r"[a-z0-9]+(?:[-_./@][a-z0-9]+)*", text.lower()) if word not in STOP]
 
 
-# ㊽ Build the keyword index once for a given set of chunks.
+# (71) Build the keyword index once for a given set of chunks.
 @lru_cache(maxsize=32)
 def _index(rows):
     """What: builds a BM25 index over the chunks.
@@ -64,7 +64,7 @@ def _index(rows):
     return BM25Okapi([tokens(f"{file} {text}") or [""] for text, file, _ in rows])
 
 
-# ㊾ Rank all chunks by the words they share with the question.
+# (69) Rank all chunks by the words they share with the question.
 def keyword_search(db, question, k=CANDIDATES):
     """What: returns up to k (chunk, score) pairs by BM25, best first.
 
@@ -86,7 +86,7 @@ def keyword_search(db, question, k=CANDIDATES):
             for i in order if set(wanted) & set(tokens(f"{rows[i][1]} {rows[i][0]}"))]
 
 
-# ㊿ Merge two ranked lists with reciprocal rank fusion.
+# (72) Merge two ranked lists with reciprocal rank fusion.
 def fuse(*rankings):
     """What: gives each chunk 1 / (60 + rank) from every list it appears in, and sorts by the total.
 
@@ -104,7 +104,7 @@ def fuse(*rankings):
     return [(chunks[key], total[key]) for key in sorted(total, key=total.get, reverse=True)]
 
 
-# (51) Load the reranking model the first time it is needed.
+# (74) Load the reranking model the first time it is needed.
 @lru_cache(maxsize=1)
 def _reranker():
     """What: loads the cross-encoder once.
@@ -116,7 +116,7 @@ def _reranker():
     return CrossEncoder(RERANKER)
 
 
-# (52) Cohere's hosted reranker, used when RERANKER_PROVIDER=cohere. Not tried with a real key.
+# (84) Cohere's hosted reranker, used when RERANKER_PROVIDER=cohere. Not tried with a real key.
 def cohere_scores(question, texts, client=None):
     """What: asks Cohere to score each passage against the question, shifted to the local model's scale.
 
@@ -136,7 +136,7 @@ def cohere_scores(question, texts, client=None):
     return [(score - 0.1) * 100 - 9 for score in scores]
 
 
-# (53) Score question and passage together.
+# (73) Score question and passage together.
 def rerank(question, candidates):
     """What: scores each candidate by reading it together with the question, and sorts by that score.
 

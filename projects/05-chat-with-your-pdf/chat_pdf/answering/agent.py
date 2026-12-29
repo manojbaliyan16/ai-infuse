@@ -3,13 +3,13 @@
 It exists for questions one search cannot settle, and to show the steps the model took.
 """
 
-# (68) Import the agent builder, the tool decorator and the app's retrieval.
+# ⑯ Import the agent builder, the tool decorator and the app's retrieval.
 from langchain.agents import create_agent
 from langchain_core.tools import tool
 
 from chat_pdf.answering.answer import build_context, retrieve
 
-# (69) The most searches for one question: the first and two more with other words.
+# ㉓ The most searches for one question: the first and two more with other words.
 MAX_SEARCHES = 3
 SYSTEM = (
     "You answer questions about the user's documents.\n"
@@ -21,7 +21,7 @@ SYSTEM = (
 )
 
 
-# (70) Run the agent for one question and report each step.
+# (90) Run the agent for one question and report each step.
 def stream_agent(db, question, llm):
     """What: yields {"answer", "sources", "steps"} as the agent searches and writes.
 

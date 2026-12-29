@@ -3,7 +3,7 @@
 It exists so everyone can use their own Groq or OpenAI key, and the rest of the app never needs to know which.
 """
 
-# (75) Import the two chat models and load the keys from .env.
+# ⑬ Import the two chat models and load the keys from .env.
 import os
 
 from dotenv import load_dotenv
@@ -13,7 +13,7 @@ from langchain_openai import ChatOpenAI
 
 load_dotenv()
 
-# (76) What each provider needs: its key, the variable that changes its model, the default model and the class.
+# ⑭ What each provider needs: its key, the variable that changes its model, the default model and the class.
 PROVIDERS = {
     "groq": ("GROQ_API_KEY", "GROQ_MODEL", "openai/gpt-oss-120b", ChatGroq),
     "openai": ("OPENAI_API_KEY", "OPENAI_MODEL", "gpt-4o-mini", ChatOpenAI),
@@ -21,7 +21,7 @@ PROVIDERS = {
 }
 
 
-# (77) Say whether strangers can reach this app.
+# ㉙ Say whether strangers can reach this app.
 def is_shared():
     """What: true with a public share link or on Hugging Face Spaces.
 
@@ -32,7 +32,7 @@ def is_shared():
     return os.getenv("SHARE") == "1" or bool(os.getenv("SPACE_ID"))
 
 
-# (78) Build the model for whichever key the user has.
+# (61) Build the model for whichever key the user has.
 def get_llm(api_key=None):
     """What: returns a chat model for Groq or OpenAI, based on the keys in the environment.
 

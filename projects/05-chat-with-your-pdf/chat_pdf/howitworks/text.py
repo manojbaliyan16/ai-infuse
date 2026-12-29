@@ -3,7 +3,7 @@
 It exists to keep the wording apart from the code that runs the demos.
 """
 
-# (113) Why retrieval exists and how the pipeline fits together.
+# (111) Why retrieval exists and how the pipeline fits together.
 WHY = """
 A language model has four gaps: it stopped learning on a certain date, it never saw your private files,
 it can state wrong things confidently, and it cannot say where a fact came from.
@@ -23,7 +23,7 @@ only the three pages that matter.
 embed the question, find the nearest chunks, ask the model. Nothing is retrained. Only the prompt changes.
 """
 
-# (114) Vectors and similarity.
+# (112) Vectors and similarity.
 VECTORS = """
 An **embedding** is a list of numbers that stands for the meaning of a text. Similar meanings get nearby lists.
 
@@ -35,7 +35,7 @@ Text models use far more, because texts can be alike in many ways at once: 384 n
 similar and below 0.3 is barely related. The exact values depend on the model.
 """
 
-# (115) Chunking.
+# (113) Chunking.
 CHUNKS = """
 One vector for a whole document blurs every topic together, so documents are cut into **chunks**.
 
@@ -48,7 +48,7 @@ chunk when the topic changes. **Structure-aware** cuts at headings. On this app'
 characters scored as well as or better than the rest.
 """
 
-# (116) Vector databases.
+# (114) Vector databases.
 STORES = """
 A **vector database** does three things: add vectors, find the nearest ones to a query, and delete them.
 
@@ -64,7 +64,7 @@ groups. **FAISS** is a library that offers these methods.
 | Weaviate | server or hosted | hybrid search built in |
 """
 
-# (117) Better retrieval.
+# (115) Better retrieval.
 RANKING = """
 The embedding model is a **bi-encoder**: it reads the question and each passage separately, so passage vectors can be
 computed in advance. A **cross-encoder** reads the question and one passage together. It judges much better but must

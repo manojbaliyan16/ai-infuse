@@ -3,7 +3,7 @@
 It exists to make sure the model answers only from the user's documents and says where each fact is.
 """
 
-# (54) Import the prompt template and the search over the user's documents.
+# ⑰ Import the prompt template and the search over the user's documents.
 import os
 import re
 
@@ -12,7 +12,7 @@ from langchain_core.prompts import ChatPromptTemplate
 
 from chat_pdf.answering.search import CANDIDATES, SEND, fuse, keyword_search, rerank, search
 
-# (55) Settings and the prompt.
+# ⑳ Settings and the prompt.
 # How passages are chosen: "rerank" (best on the test questions), "hybrid" or "meaning".
 RETRIEVAL = os.getenv("RETRIEVAL", "rerank")
 # Passages with a reranker score at or below this are unrelated. On the tune questions, answerable ones
@@ -35,14 +35,14 @@ PROMPT = ChatPromptTemplate.from_template(
     "Context:\n{context}\n\nQuestion: {question}"
 )
 
-# (56) The instruction for rewriting a follow-up into a full question.
+# ㉑ The instruction for rewriting a follow-up into a full question.
 FOLLOWUP_PROMPT = ChatPromptTemplate.from_template(
     "Rewrite the follow-up question to be a standalone question that makes sense on its own. "
     "Reply with only the rewritten question.\n\n"
     "Conversation:\n{conversation}\n\nFollow-up: {question}"
 )
 
-# (57) Label each passage with its file and page, so the model can cite them.
+# (75) Label each passage with its file and page, so the model can cite them.
 def build_context(matches):
     """What: returns a string of the closest chunks from all of the user's documents.
     
@@ -61,7 +61,7 @@ def build_context(matches):
         context.append(f"[{file}, page {page}] {text}")
     return "\n".join(context)
 
-# (58) Turn a follow-up into a question that can be searched on its own.
+# (62) Turn a follow-up into a question that can be searched on its own.
 def standalone_question(question, history, llm):
     """What: returns a rewritten question that stands alone, using the chat history.
     
@@ -80,7 +80,7 @@ def standalone_question(question, history, llm):
     return reply.content.strip()
 
 
-# (59) Recognise a refusal however the model punctuates it.
+# (76) Recognise a refusal however the model punctuates it.
 def is_refusal(text):
     """What: compares the reply with NOT_FOUND, ignoring apostrophe style, spacing and Markdown.
 
@@ -101,7 +101,7 @@ def is_refusal(text):
     return plain(text) == plain(NOT_FOUND)
 
 
-# (60) Find the stored files a question names.
+# (66) Find the stored files a question names.
 def named_files(files, question):
     """What: returns the files whose name words all appear in the question.
 
@@ -115,7 +115,7 @@ def named_files(files, question):
     return [f for f in files if set(re.findall(r"[a-z0-9]+", f.lower())) - {"pdf"} <= words]
 
 
-# (61) Gather text from whole files for a summary.
+# (85) Gather text from whole files for a summary.
 def whole_files(db, files):
     """What: returns chunks spread evenly over the chosen files, up to SUMMARY_CHARS.
 
@@ -133,7 +133,7 @@ def whole_files(db, files):
     return [(Document(page_content=text, metadata={"file": file, "page": page}), 0.0) for file, page, _, text in rows[::step]]
 
 
-# (62) Rank the passages for an ordinary question by the chosen method.
+# (67) Rank the passages for an ordinary question by the chosen method.
 def ranked(db, question, method):
     """What: returns the passages judged relevant by meaning, hybrid or reranked search.
 
@@ -155,7 +155,7 @@ def ranked(db, question, method):
     return [(doc, score) for doc, score in rerank(question, merged) if score > MIN_SCORE]
 
 
-# (63) Decide which passages the model gets to see.
+# (65) Decide which passages the model gets to see.
 def retrieve(db, question, method=None):
     """What: picks the passages for a question: whole files for a summary, some from each file for a
     comparison, otherwise the best few.
@@ -180,7 +180,7 @@ def retrieve(db, question, method=None):
     return found[:SEND]
 
 
-# (64) The instructions for the two query techniques.
+# ㉒ The instructions for the two query techniques.
 HYDE_PROMPT = ChatPromptTemplate.from_template(
     "Write a short passage, as it might appear in a document, that answers the question. "
     "Invent plausible details if you must. Reply with only the passage.\n\nQuestion: {question}")
@@ -188,7 +188,7 @@ STEP_BACK_PROMPT = ChatPromptTemplate.from_template(
     "Restate the question as one broader, more general question. Reply with only that question.\n\nQuestion: {question}")
 
 
-# (65) Search with help from the model: HyDE or step-back.
+# (64) Search with help from the model: HyDE or step-back.
 def retrieve_with(db, question, llm, technique):
     """What: picks passages with an extra model call before searching.
 
@@ -210,7 +210,7 @@ def retrieve_with(db, question, llm, technique):
     return [(doc, score) for doc, score in rerank(question, merged[:CANDIDATES]) if score > MIN_SCORE][:SEND]
 
 
-# (66) Search, keep the close matches, and pass the model's answer on as it is written.
+# (63) Search, keep the close matches, and pass the model's answer on as it is written.
 def stream_answer(db, question, llm, technique="none", facts=()):
     """What: yields {"answer": text so far, "sources": [...]} while the model writes.
 
@@ -242,7 +242,7 @@ def stream_answer(db, question, llm, technique="none", facts=()):
     yield {"answer": text, "sources": [] if is_refusal(text) else sources}
 
 
-# (67) The same flow for callers that only want the finished answer.
+# (102) The same flow for callers that only want the finished answer.
 def answer_question(db, question, llm):
     """What: runs stream_answer to the end and returns its last result.
 

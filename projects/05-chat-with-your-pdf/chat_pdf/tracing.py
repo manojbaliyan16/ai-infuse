@@ -3,7 +3,7 @@
 It exists so you can see which function the app is in while you use it.
 """
 
-# (104) Import the hooks Python offers for watching calls.
+# ㉕ Import the hooks Python offers for watching calls.
 import inspect
 import sys
 import threading
@@ -16,7 +16,7 @@ PROJECT = str(ROOT)
 STATE = threading.local()
 
 
-# (105) Report calls to functions in this project only.
+# (104) Report calls to functions in this project only.
 def watch(frame, event, arg):
     """What: prints the file and function on entry, and the time taken on exit.
 
@@ -46,7 +46,7 @@ def watch(frame, event, arg):
         print(f"{'  ' * len(STATE.started)}<- {name} {taken:.0f} ms", flush=True)
 
 
-# (106) Switch the watching on.
+# (105) Switch the watching on.
 def start():
     """What: watches this thread and every thread started later.
 

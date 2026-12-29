@@ -3,10 +3,10 @@
 It exists to keep design choices in one place, apart from what the app does.
 """
 
-# (110) Import Gradio's theme builder.
+# (124) Import Gradio's theme builder.
 import gradio as gr
 
-# (111) Fonts and colours. The same values are used in light and dark mode, the desk is always dark.
+# (125) Fonts and colours. The same values are used in light and dark mode, the desk is always dark.
 _COLOURS = {
     "body_background_fill": "#0b1440", "body_text_color": "#ffffff", "body_text_color_subdued": "#b9c3f0",
     "background_fill_primary": "#111d55", "background_fill_secondary": "#16246a",
@@ -22,7 +22,7 @@ THEME = gr.themes.Base(
     font=[gr.themes.GoogleFont("Instrument Sans"), "system-ui", "sans-serif"],
 ).set(**_COLOURS, **{f"{name}_dark": value for name, value in _COLOURS.items() if name != "color_accent_soft"})
 
-# (112) The lit desk, the headline, the page sheets and the highlighter.
+# (126) The lit desk, the headline, the page sheets and the highlighter.
 CSS = """
 html { background: #0b1440; }
 body, gradio-app { background: radial-gradient(900px 700px at 70% 25%, #2d46b9 0, #13205a 45%, #0b1440 100%) fixed !important; }

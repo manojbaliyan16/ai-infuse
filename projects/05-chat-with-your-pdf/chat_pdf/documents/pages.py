@@ -3,7 +3,7 @@
 It exists so an answer can be shown on the real page, not only quoted.
 """
 
-# ㉑ Import hashing, image encoding, threading and the PDF renderer.
+# ④ Import hashing, image encoding, threading and the PDF renderer.
 import base64
 import hashlib
 import io
@@ -16,11 +16,11 @@ import pypdfium2 as pdfium
 
 from chat_pdf.documents import rag
 
-# ㉒ pdfium must not be used by two threads at once, and Gradio answers users in parallel.
+# ⑩ pdfium must not be used by two threads at once, and Gradio answers users in parallel.
 LOCK = threading.Lock()
 
 
-# ㉓ Say where one user's copy of one file lives.
+# ㊲ Say where one user's copy of one file lives.
 def pdf_path(user_id, file, folder=rag.DB_DIR):
     """What: returns the path of a user's kept PDF. Nothing is created.
 
@@ -35,7 +35,7 @@ def pdf_path(user_id, file, folder=rag.DB_DIR):
     return Path(folder) / "pdfs" / code / Path(file).name
 
 
-# ㉔ Keep a copy of an uploaded PDF.
+# (54) Keep a copy of an uploaded PDF.
 def keep_copy(user_id, source, folder=rag.DB_DIR):
     """What: copies the upload into the user's folder, replacing an older copy.
 
@@ -52,7 +52,7 @@ def keep_copy(user_id, source, folder=rag.DB_DIR):
     shutil.copyfile(source, target)
 
 
-# ㉕ Delete a kept copy.
+# (89) Delete a kept copy.
 def delete_copy(user_id, file, folder=rag.DB_DIR):
     """What: deletes the user's copy of a file, if there is one.
 
@@ -67,7 +67,7 @@ def delete_copy(user_id, file, folder=rag.DB_DIR):
     path.with_suffix(".graph.json").unlink(missing_ok=True)
 
 
-# ㉖ Make text comparable between the two PDF libraries.
+# (57) Make text comparable between the two PDF libraries.
 def normalise(text):
     """What: joins runs of spaces and line breaks into one space, lower-cases, and records positions.
 
@@ -88,7 +88,7 @@ def normalise(text):
     return "".join(out), positions
 
 
-# ㉗ Draw a page and find where the given sentences are on it.
+# (56) Draw a page and find where the given sentences are on it.
 def page_view(path, number, sentences):
     """What: renders one page and returns boxes around the sentences found on it.
 
@@ -127,7 +127,7 @@ def page_view(path, number, sentences):
     return base64.b64encode(picture.getvalue()).decode(), boxes
 
 
-# ㉘ Cut the stored text into whole sentences.
+# (79) Cut the stored text into whole sentences.
 def sentences_of(text):
     """What: joins wrapped lines, keeps headings apart, and splits at sentence ends.
 
@@ -147,7 +147,7 @@ def sentences_of(text):
     return [part for block in blocks for part in re.split(r"(?<=[.!?])\s+", block) if len(part) > 20]
 
 
-# ㉙ Cut the answer into the separate things it states.
+# (80) Cut the answer into the separate things it states.
 def claims_of(reply):
     """What: removes Markdown and file or page citations, then splits into sentences, bullets and bracketed remarks.
 
@@ -163,7 +163,7 @@ def claims_of(reply):
     return [part.strip(" -\u2013\u2014\u2022()[]") for part in parts if len(part.strip()) > 12]
 
 
-# ㉚ Choose the sentences that the answer rests on.
+# (78) Choose the sentences that the answer rests on.
 def best_sentences(reply, sources, minimum=0.55):
     """What: for each statement in the answer, picks the source sentence closest to it.
 

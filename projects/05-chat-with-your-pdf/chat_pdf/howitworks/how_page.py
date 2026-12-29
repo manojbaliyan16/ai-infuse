@@ -3,14 +3,14 @@
 It exists so the demos and the gr.ChatInterface from class stay available beside the main screen.
 """
 
-# (107) Import the screen library, the actions and the demos.
+# (106) Import the screen library, the actions and the demos.
 import gradio as gr
 
 from chat_pdf import handlers
 from chat_pdf.howitworks.screen import build_lab
 
 
-# (108) Build the page.
+# (107) Build the page.
 def build_how_page():
     """What: the demos, plus a plain gr.ChatInterface over your documents.
 
@@ -30,7 +30,7 @@ def build_how_page():
     return page
 
 
-# (109) Read the user's id from the cookie.
+# (108) Read the user's id from the cookie.
 def _who(request: gr.Request):
     """What: returns the id the main screen put in a cookie.
 

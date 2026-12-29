@@ -3,7 +3,7 @@
 It exists because a public app fills its disk with files whose owners never return.
 """
 
-# ㊳ Import time, file removal and the storage functions.
+# ⑫ Import time, file removal and the storage functions.
 import os
 import shutil
 import time
@@ -12,11 +12,11 @@ from pathlib import Path
 from chat_pdf.answering import providers
 from chat_pdf.documents import rag
 
-# ㊴ The most space all kept PDFs may take, in MB.
+# ⑮ The most space all kept PDFs may take, in MB.
 MAX_TOTAL_MB = int(os.getenv("MAX_TOTAL_MB", "2000"))
 
 
-# ㊵ Say how long unused documents are kept.
+# ㉘ Say how long unused documents are kept.
 def days_to_keep():
     """What: DOC_TTL_DAYS if set, else 7 on a shared app and for ever on your own machine.
 
@@ -27,7 +27,7 @@ def days_to_keep():
     return int(os.getenv("DOC_TTL_DAYS", "7" if providers.is_shared() else "0"))
 
 
-# ㊶ Note that a user was here.
+# ㊳ Note that a user was here.
 def touch(folder_of_user):
     """What: updates the user's "last seen" file.
 
@@ -39,7 +39,7 @@ def touch(folder_of_user):
         (folder_of_user / ".seen").touch()
 
 
-# ㊷ Delete users who have been away too long.
+# ㉗ Delete users who have been away too long.
 def expire(folder=rag.DB_DIR, days=None):
     """What: removes the kept PDFs and collections of users not seen for the given days.
 
@@ -66,7 +66,7 @@ def expire(folder=rag.DB_DIR, days=None):
     return removed
 
 
-# ㊸ Check whether another file fits.
+# ㊺ Check whether another file fits.
 def disk_full(new_bytes, folder=rag.DB_DIR):
     """What: true if adding the file would pass the total limit.
 

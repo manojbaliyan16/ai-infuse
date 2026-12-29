@@ -5,7 +5,7 @@ Chroma is the default and needs none of this. Qdrant has been run for real in it
 Pinecone and Weaviate are written to their documented calls and have NOT been tried against a live service.
 """
 
-# ㉛ Import ids, paths and the document type.
+# ⑦ Import ids, paths and the document type.
 import os
 import uuid
 from functools import lru_cache
@@ -13,7 +13,7 @@ from functools import lru_cache
 from langchain_core.documents import Document
 
 
-# ㉜ The calls every other store shares.
+# (96) The calls every other store shares.
 class Store:
     """What: turns a few basic operations into the calls the app uses.
 
@@ -67,7 +67,7 @@ class Store:
         return [doc for doc, _ in self.similarity_search_with_score(question, k)]
 
 
-# ㉝ Qdrant allows only one client for a folder in one program.
+# (98) Qdrant allows only one client for a folder in one program.
 @lru_cache(maxsize=None)
 def _qdrant_client(folder):
     """What: opens a Qdrant server if QDRANT_URL is set, otherwise local files. Why: one client per place.
@@ -80,7 +80,7 @@ def _qdrant_client(folder):
     return QdrantClient(url=url, api_key=os.getenv("QDRANT_API_KEY")) if url else QdrantClient(path=os.path.join(folder, "qdrant"))
 
 
-# ㉞ Qdrant.
+# (99) Qdrant.
 class QdrantStore(Store):
     """What: stores one user's chunks in a Qdrant collection. Why: a production-grade store you can host."""
 
@@ -140,7 +140,7 @@ class QdrantStore(Store):
         self.client.delete(self.name, points_selector=[str(uuid.uuid5(uuid.NAMESPACE_URL, i)) for i in ids])
 
 
-# ㉟ Pinecone. Not tried against the live service.
+# (100) Pinecone. Not tried against the live service.
 class PineconeStore(Store):
     """What: stores one user's chunks in a namespace of a Pinecone index. Why: a hosted store with no servers."""
 
@@ -201,7 +201,7 @@ class PineconeStore(Store):
         self.index.delete(ids=list(ids), namespace=self.name)
 
 
-# ㊱ Weaviate. Not tried against a live server.
+# (101) Weaviate. Not tried against a live server.
 class WeaviateStore(Store):
     """What: stores one user's chunks in a Weaviate collection. Why: a store with hybrid search of its own."""
 
@@ -266,7 +266,7 @@ class WeaviateStore(Store):
             self.collection.data.delete_by_id(str(uuid.uuid5(uuid.NAMESPACE_URL, i)))
 
 
-# ㊲ Open the chosen store.
+# (97) Open the chosen store.
 def open_store(kind, name, embeddings, folder):
     """What: returns the store named by VECTOR_DB.
 

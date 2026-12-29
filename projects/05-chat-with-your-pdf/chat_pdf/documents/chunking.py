@@ -3,7 +3,7 @@
 It exists so the strategies can be compared on the same questions, and the best one chosen by score.
 """
 
-# ⑯ Import regular expressions, the recursive splitter.
+# ⑥ Import regular expressions, the recursive splitter.
 import re
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -13,7 +13,7 @@ STRATEGIES = ["fixed", "recursive", "semantic", "structure"]
 SEMANTIC_BREAK = 0.35
 
 
-# ⑰ Cut every N characters.
+# (81) Cut every N characters.
 def fixed(text, size, overlap):
     """What: slices the text into pieces of exactly size characters, repeating overlap characters.
 
@@ -28,7 +28,7 @@ def fixed(text, size, overlap):
     return [piece for start in range(0, len(text), step) if (piece := text[start:start + size].strip())]
 
 
-# ⑱ Cut at the largest natural break that fits.
+# ㊿ Cut at the largest natural break that fits.
 def recursive(text, size, overlap):
     """What: splits at blank lines, then lines, then spaces.
 
@@ -42,7 +42,7 @@ def recursive(text, size, overlap):
     return RecursiveCharacterTextSplitter(chunk_size=size, chunk_overlap=overlap).split_text(text)
 
 
-# ⑲ Group neighbouring sentences that are about the same thing.
+# (82) Group neighbouring sentences that are about the same thing.
 def semantic(text, size, embeddings):
     """What: starts a new chunk where a sentence is unlike the one before, or when the chunk is full.
 
@@ -69,7 +69,7 @@ def semantic(text, size, embeddings):
     return pieces
 
 
-# ⑳ Cut at headings, found by their larger type.
+# (83) Cut at headings, found by their larger type.
 def structure(page, text, size, overlap):
     """What: reads the font size of each piece of text and starts a new chunk at every heading.
 

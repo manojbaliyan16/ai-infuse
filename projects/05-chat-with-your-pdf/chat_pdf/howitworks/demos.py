@@ -3,7 +3,7 @@
 It exists so every idea behind the app can be tried, on your own documents.
 """
 
-# (118) Import the numeric tools and the app's own search and chunking.
+# (116) Import the numeric tools and the app's own search and chunking.
 import html
 import json
 import re
@@ -20,7 +20,7 @@ from chat_pdf.answering.search import fuse, keyword_search, rerank, search
 HERE = Path(__file__).parent
 
 
-# (120) One ranked list as a table.
+# (117) One ranked list as a table.
 def table(title, pairs, unit):
     """What: formats the first five results of one method.
 
@@ -38,7 +38,7 @@ def table(title, pairs, unit):
     return f"#### {title}\n\n| # | where | {unit} | text |\n|---|---|---|---|\n{rows or '| | nothing | | |'}\n"
 
 
-# (121) Walk one question through every step.
+# (118) Walk one question through every step.
 def walk_through(user_id, question, folder=rag.DB_DIR):
     """What: shows the question's vector, each search method, the reranked order and the prompt text.
 
@@ -70,7 +70,7 @@ def walk_through(user_id, question, folder=rag.DB_DIR):
             + f"\n**4. What goes into the prompt**\n\n```\n{context.replace('```', '')}\n```")
 
 
-# (122) Similarity of any two sentences.
+# (119) Similarity of any two sentences.
 def similarity(first, second):
     """What: returns the cosine similarity of two texts with a plain reading of it.
 
@@ -88,7 +88,7 @@ def similarity(first, second):
     return f"## {score:.2f}\n{reading} (-1 opposite, 1 identical)"
 
 
-# (123) Draw sentences as points on a flat map.
+# (120) Draw sentences as points on a flat map.
 def sentence_map(text):
     """What: squeezes each line's vector into two dimensions and draws them.
 
@@ -114,7 +114,7 @@ def sentence_map(text):
             f"<ol>{legend}</ol><p>A flat map keeps only part of 384 dimensions, so distances are approximate.</p>")
 
 
-# (124) Load the small set of word vectors once.
+# (121) Load the small set of word vectors once.
 @lru_cache(maxsize=1)
 def word_vectors():
     """What: reads the GloVe subset and scales each vector to length 1.
@@ -128,7 +128,7 @@ def word_vectors():
     return list(data), matrix / np.linalg.norm(matrix, axis=1, keepdims=True)
 
 
-# (125) king - man + woman.
+# (122) king - man + woman.
 def analogy(first, minus, plus):
     """What: computes first - minus + plus and returns the closest words.
 
@@ -152,7 +152,7 @@ def analogy(first, minus, plus):
             f"Chosen from {len(words)} words (GloVe, 50 numbers each), leaving out the three you typed.")
 
 
-# (126) Show how a strategy cuts a text.
+# (123) Show how a strategy cuts a text.
 def chunk_view(text, strategy, size, overlap):
     """What: cuts the text and lists the chunks with their count, average length and mid-word cuts.
 

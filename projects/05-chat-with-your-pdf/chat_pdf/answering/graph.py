@@ -3,7 +3,7 @@
 It exists for questions such as "who reports to X", where the answer is a chain of links, not one passage.
 """
 
-# (71) Import JSON storage and the prompt template.
+# ③ Import JSON storage and the prompt template.
 import json
 
 from langchain_core.prompts import ChatPromptTemplate
@@ -11,7 +11,7 @@ from langchain_core.prompts import ChatPromptTemplate
 from chat_pdf.documents import pages
 from chat_pdf.documents import rag
 
-# (72) Limits and the instruction. Each chunk costs one model call, so building is opt-in and capped.
+# ⑪ Limits and the instruction. Each chunk costs one model call, so building is opt-in and capped.
 MAX_CHUNKS = 30
 MAX_FACTS = 40
 EXTRACT_PROMPT = ChatPromptTemplate.from_template(
@@ -19,7 +19,7 @@ EXTRACT_PROMPT = ChatPromptTemplate.from_template(
     "Use short names. Only what the text says. If there are none, reply NONE.\n\nText:\n{text}")
 
 
-# (73) Ask the model for the relationships in one document and save them.
+# (94) Ask the model for the relationships in one document and save them.
 def build(user_id, file, llm, folder=rag.DB_DIR):
     """What: reads the kept PDF, extracts "subject | relation | object" lines and stores them beside it.
 
@@ -46,7 +46,7 @@ def build(user_id, file, llm, folder=rag.DB_DIR):
     return len(facts), len(chunks) > MAX_CHUNKS
 
 
-# (74) Follow the links that start at anything the question names.
+# (95) Follow the links that start at anything the question names.
 def facts_for(user_id, question, folder=rag.DB_DIR, hops=2):
     """What: finds names from the graph in the question and collects their links, two steps out.
 

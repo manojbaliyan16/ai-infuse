@@ -3,7 +3,7 @@
 It exists to lay out the explanations and demos, one section for each idea.
 """
 
-# (128) Import the screen library, the demos and the explanations.
+# (109) Import the screen library, the demos and the explanations.
 import gradio as gr
 
 from chat_pdf.documents import chunking
@@ -12,7 +12,7 @@ from chat_pdf.howitworks import demos, text
 WORDS = "A cat is sleeping on the couch.\nA kitten naps on the sofa.\nThe stock market fell today.\nShares dropped sharply.\nI love writing code.\nProgramming is fun."
 
 
-# (129) Build the tab inside the app.
+# (110) Build the tab inside the app.
 def build_lab(user):
     """What: adds a section per idea, each with an explanation and something to try.
 
