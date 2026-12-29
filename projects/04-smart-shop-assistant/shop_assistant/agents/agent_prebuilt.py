@@ -6,7 +6,7 @@ from langchain_groq import ChatGroq
 
 from shop_assistant.agents.agent import MAX_ROUNDS, SYSTEM, TOOLS
 
-# ⑩ create_agent replaces run_tools and our loop
+# ⑰ create_agent replaces run_tools and our loop
 # Why this file: agent.py teaches how the loop works, this is the usual way to
 # build it. TOOLS, SYSTEM and MAX_ROUNDS are reused from agent.py, and importing
 # agent also loads GROQ_API_KEY. run_tools and the loop there are not used here.
@@ -18,7 +18,7 @@ prebuilt = create_agent(
 )
 
 
-# ⑪ Same inputs as our own agent: a question and the past chat
+# ⑱ Same inputs as our own agent: a question and the past chat
 def agent(question, history=()):
     """Why: gives this version the same shape as agent.py, so the app can use
     either one. It returns only the text of the last message.

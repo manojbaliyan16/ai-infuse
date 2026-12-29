@@ -10,7 +10,7 @@ HEAD = (
 )
 
 
-# ⑲ The shop sign and the shelf of price tags
+# ⑨ The shop sign and the shelf of price tags
 def header():
     """Why: shoppers see what is on sale before they ask. It reads catalog.py,
     so the tags can never disagree with what the tools answer.
@@ -26,7 +26,7 @@ def header():
             f'<ul class="shelf">{tags}</ul>')
 
 
-# ⑳ Colours, shapes and motion
+# ⑦ Colours, shapes and motion
 CSS = """
 :root, .dark {
   --ink: #0b2b2a; --ink2: #12403c; --cream: #fff5e1; --gold: #ffb627; --coral: #ff5a5f; --mint: #35d6a0;

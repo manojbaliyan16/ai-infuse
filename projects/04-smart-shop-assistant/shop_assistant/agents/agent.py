@@ -8,7 +8,7 @@ from shop_assistant.agents.tools import check_stock, get_price, items_under
 
 load_dotenv()
 
-# ⑥ The model, and the tools it is allowed to ask for
+# ⑤ The model, and the tools it is allowed to ask for
 # TOOLS tells the model what it may ask for. TOOLS_BY_NAME turns the name the
 # model sends back (text) into the tool we can run.
 TOOLS = [get_price, check_stock, items_under]
@@ -17,7 +17,7 @@ TOOLS_BY_NAME = {t.name: t for t in TOOLS}
 model = ChatGroq(model="openai/gpt-oss-120b").bind_tools(TOOLS)
 
 
-# ⑦ Run the tools the model asked for
+# ⑬ Run the tools the model asked for
 def run_tools(tool_calls):
     """Why: the model only asks for a tool, it cannot run it. We run it here.
 
@@ -37,14 +37,14 @@ def run_tools(tool_calls):
     return results
 
 
-# ⑧ The rules for the model, and a limit on the loop
+# ⑥ The rules for the model, and a limit on the loop
 # Why: SYSTEM stops invented prices. MAX_ROUNDS stops an endless loop.
 SYSTEM = ("You are a shop assistant. Prices and stock come only from the tools. "
           "Never guess them.")
 MAX_ROUNDS = 5
 
 
-# ⑨ The loop: ask, run tools, ask again, until the model answers
+# ⑫ The loop: ask, run tools, ask again, until the model answers
 def agent(question, history=(), llm=model):
     """Why: one model call only gets a tool request, not an answer. This loop
     keeps going until the model replies in words.

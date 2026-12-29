@@ -1,5 +1,6 @@
 """The chat screen. It only shows messages: the thinking happens in the agent."""
 
+# ① Import the screen library and settings tools.
 import os
 import sys
 
@@ -8,7 +9,7 @@ from dotenv import load_dotenv
 from groq import APIError
 
 
-# ㉑ Stop early, with a short message, if there is no key
+# ② Stop early, with a short message, if there is no key
 def require_key():
     """Why: without a key, creating the model fails with a long traceback that
     hides the fix. The placeholder copied from .env.example counts as missing.
@@ -25,7 +26,7 @@ from shop_assistant.agents.agent import agent  # noqa: E402  (or: from shop_assi
 from shop_assistant.screen.theme import CSS, HEAD, header  # noqa: E402
 
 
-# ⑫ Turn Gradio's history into plain messages
+# ⑪ Turn Gradio's history into plain messages
 def to_messages(history):
     """Why: Gradio stores each message with extra fields, and its text as a list
     of parts. The model needs only who spoke (role) and what was said (text).
@@ -39,7 +40,7 @@ def to_messages(history):
     return messages
 
 
-# ⑬ The chat function
+# ⑩ The chat function
 def chat(message, history):
     """Why: connects the screen to the agent. Gradio calls it for each new
     message and shows the text it returns. A Groq failure (rate limit, no
@@ -52,7 +53,7 @@ def chat(message, history):
         raise gr.Error("The model is not reachable right now. Please try again.")
 
 
-# ⑭ The screen
+# ⑧ The screen
 # Why: chat is only a function. ChatInterface builds the chat window around it.
 # The sign, shelf and colours come from theme.py.
 with gr.Blocks(title="Smart Shop Assistant") as demo:

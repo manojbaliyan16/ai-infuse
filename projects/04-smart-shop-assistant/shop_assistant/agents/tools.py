@@ -5,7 +5,7 @@ from langchain.tools import tool
 from shop_assistant.shop.catalog import PRICES, STOCK
 
 
-# ③ Price of one item
+# ⑭ Price of one item
 # Why: so the model can look up a real price instead of guessing one.
 # The docstring below is sent to the model, which uses it to pick the tool.
 @tool # Here @tool is used to mark the function as a tool that the model can use to get information about the price
@@ -18,7 +18,7 @@ def get_price(item: str) -> str:
     return f"{item} costs ₹{price}."
 
 
-# ④ Stock of one item
+# ⑮ Stock of one item
 # Why: a price does not say whether the item can be bought today.
 @tool # Here @tool is used to mark the function as a tool that the model can use to get information about the stock
 def check_stock(item: str) -> str:
@@ -32,7 +32,7 @@ def check_stock(item: str) -> str:
     return f"{item}: {count} in stock."
 
 
-# ⑤ Items within a budget
+# ⑯ Items within a budget
 # Why: answers "what can I buy?", where the shopper has no item name yet.
 # Sold-out items are left out because they cannot be bought.
 @tool
